@@ -33,7 +33,7 @@ test('local settings stay private, grading uses configured key, and cross-origin
     assert.equal((await send(port, '/api/settings', { method: 'POST', body: { apiKey: 'sk-validtestkey123' } })).status, 200);
     assert.equal((await send(port, '/api/settings')).data.configured, true);
     assert.equal((await send(port, '/.local/settings.json')).status, 404);
-    assert.equal((await send(port, '/package.json')).data.version, '0.2.0');
+    assert.equal((await send(port, '/package.json')).data.version, '0.2.1');
     assert.equal((await stat(join(dir, '.local/settings.json'))).mode & 0o777, 0o600);
     assert.deepEqual(JSON.parse(await readFile(join(dir, '.local/settings.json'), 'utf8')), { apiKey: 'sk-validtestkey123' });
     const result = await send(port, '/api/grade', { method: 'POST', body: { japanese: '私は昨年から英語を勉強しています。', focus: '現在完了', english: 'I have studied English since last year.' } });

@@ -67,8 +67,13 @@ function renderHistory() {
     const card = document.createElement('article'); card.className = 'history-card';
     const heading = document.createElement('h2'); heading.textContent = `${new Date(item.date).toLocaleString('ja-JP')} · ${item.promptId}`;
     const answer = document.createElement('p'); answer.textContent = `${item.japanese} → ${item.english}`;
+    const details = document.createElement('p');
+    const labels = { correct: '正確', minor_errors: '小さな修正あり', needs_revision: '修正が必要' };
+    details.textContent = `意味：${item.feedback.meaning ? '伝わっています' : '確認が必要です'} / 文法：${labels[item.feedback.accuracy] ?? '確認中'}`;
     const correction = document.createElement('p'); correction.textContent = `修正例：${item.feedback.correction}`;
-    card.append(heading, answer, correction); list.append(card);
+    const explanation = document.createElement('p'); explanation.textContent = `解説：${item.feedback.explanation}`;
+    const next = document.createElement('p'); next.textContent = `次に意識すること：${item.feedback.nextStep}`;
+    card.append(heading, answer, details, correction, explanation, next); list.append(card);
   }
 }
 $('export-history').addEventListener('click', () => {
