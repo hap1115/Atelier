@@ -1,0 +1,1670 @@
+{
+  "version": 1,
+  "categories": [
+    "文型・語順",
+    "名詞・冠詞・数量",
+    "代名詞・限定詞",
+    "時制・相",
+    "助動詞・態",
+    "不定詞・動名詞",
+    "分詞・修飾",
+    "関係詞・比較",
+    "条件・仮定法",
+    "論理接続・高度構文"
+  ],
+  "lessons": [
+    {
+      "id": "g001",
+      "category": "文型・語順",
+      "title": "SVOの語順",
+      "explanation": "英語の基本語順は主語・動詞・目的語です。",
+      "example": "She reads novels.",
+      "prompt": "She ___ novels.",
+      "answers": [
+        "reads"
+      ]
+    },
+    {
+      "id": "g002",
+      "category": "文型・語順",
+      "title": "SVCの補語",
+      "explanation": "be動詞の後ろには主語を説明する補語を置けます。",
+      "example": "The room is quiet.",
+      "prompt": "The room is ___.",
+      "answers": [
+        "quiet"
+      ]
+    },
+    {
+      "id": "g003",
+      "category": "文型・語順",
+      "title": "SVOOの二重目的語",
+      "explanation": "giveなどは「人・物」の順に目的語を置けます。",
+      "example": "He gave me a book.",
+      "prompt": "He gave ___ a book.",
+      "answers": [
+        "me"
+      ]
+    },
+    {
+      "id": "g004",
+      "category": "文型・語順",
+      "title": "SVOCの目的格補語",
+      "explanation": "目的語の後ろに、その状態を説明する語を置きます。",
+      "example": "They found the task difficult.",
+      "prompt": "They found the task ___.",
+      "answers": [
+        "difficult"
+      ]
+    },
+    {
+      "id": "g005",
+      "category": "文型・語順",
+      "title": "疑問文の助動詞",
+      "explanation": "一般動詞の疑問文では助動詞を主語の前に置きます。",
+      "example": "Do you agree?",
+      "prompt": "___ you agree?",
+      "answers": [
+        "Do"
+      ]
+    },
+    {
+      "id": "g006",
+      "category": "文型・語順",
+      "title": "三人称単数の否定",
+      "explanation": "三人称単数現在の否定にはdoes notを使います。",
+      "example": "She does not drive.",
+      "prompt": "She ___ drive.",
+      "answers": [
+        "does not"
+      ]
+    },
+    {
+      "id": "g007",
+      "category": "文型・語順",
+      "title": "間接疑問の語順",
+      "explanation": "間接疑問節の中は平叙文の語順にします。",
+      "example": "I know where she lives.",
+      "prompt": "I know where she ___.",
+      "answers": [
+        "lives"
+      ]
+    },
+    {
+      "id": "g008",
+      "category": "文型・語順",
+      "title": "否定疑問文",
+      "explanation": "否定の疑問文は驚きや確認にも使えます。",
+      "example": "Isn't it interesting?",
+      "prompt": "___ it interesting?",
+      "answers": [
+        "Isn't"
+      ]
+    },
+    {
+      "id": "g009",
+      "category": "文型・語順",
+      "title": "命令文",
+      "explanation": "命令文は通常、動詞の原形で始めます。",
+      "example": "Check the result.",
+      "prompt": "___ the result.",
+      "answers": [
+        "Check"
+      ]
+    },
+    {
+      "id": "g010",
+      "category": "文型・語順",
+      "title": "There is構文",
+      "explanation": "新しいものの存在を表すときに使います。",
+      "example": "There is a problem.",
+      "prompt": "There ___ a problem.",
+      "answers": [
+        "is"
+      ]
+    },
+    {
+      "id": "g011",
+      "category": "文型・語順",
+      "title": "強調のdo",
+      "explanation": "肯定文のdoは動詞を強調します。",
+      "example": "I do understand your point.",
+      "prompt": "I ___ understand your point.",
+      "answers": [
+        "do"
+      ]
+    },
+    {
+      "id": "g012",
+      "category": "文型・語順",
+      "title": "付加疑問",
+      "explanation": "肯定文の末尾には通常、否定の短い疑問を付けます。",
+      "example": "You are ready, aren't you?",
+      "prompt": "You are ready, ___?",
+      "answers": [
+        "aren't you"
+      ]
+    },
+    {
+      "id": "g013",
+      "category": "文型・語順",
+      "title": "倒置のnever",
+      "explanation": "文頭の否定語の後は助動詞と主語を倒置します。",
+      "example": "Never have I seen this before.",
+      "prompt": "Never ___ I seen this before.",
+      "answers": [
+        "have"
+      ]
+    },
+    {
+      "id": "g014",
+      "category": "文型・語順",
+      "title": "形式主語it",
+      "explanation": "長い主語を後ろに置くため、itを形式主語にできます。",
+      "example": "It is useful to practice daily.",
+      "prompt": "___ is useful to practice daily.",
+      "answers": [
+        "It"
+      ]
+    },
+    {
+      "id": "g015",
+      "category": "文型・語順",
+      "title": "並列構造",
+      "explanation": "並列する要素は同じ文法形式にそろえます。",
+      "example": "She likes reading and writing.",
+      "prompt": "She likes reading and ___.",
+      "answers": [
+        "writing"
+      ]
+    },
+    {
+      "id": "g016",
+      "category": "名詞・冠詞・数量",
+      "title": "単数可算名詞",
+      "explanation": "単数の可算名詞には通常、限定詞が必要です。",
+      "example": "I bought a notebook.",
+      "prompt": "I bought ___ notebook.",
+      "answers": [
+        "a"
+      ]
+    },
+    {
+      "id": "g017",
+      "category": "名詞・冠詞・数量",
+      "title": "不定冠詞an",
+      "explanation": "母音の音で始まる語の前にanを使います。",
+      "example": "She is an engineer.",
+      "prompt": "She is ___ engineer.",
+      "answers": [
+        "an"
+      ]
+    },
+    {
+      "id": "g018",
+      "category": "名詞・冠詞・数量",
+      "title": "定冠詞the",
+      "explanation": "既に特定できるものにはtheを使います。",
+      "example": "Please close the door.",
+      "prompt": "Please close ___ door.",
+      "answers": [
+        "the"
+      ]
+    },
+    {
+      "id": "g019",
+      "category": "名詞・冠詞・数量",
+      "title": "総称の複数形",
+      "explanation": "種類全般を述べるとき、複数形を無冠詞で使えます。",
+      "example": "Cats need sleep.",
+      "prompt": "___ need sleep.",
+      "answers": [
+        "Cats"
+      ]
+    },
+    {
+      "id": "g020",
+      "category": "名詞・冠詞・数量",
+      "title": "不可算名詞information",
+      "explanation": "informationは通常、不可算名詞です。",
+      "example": "We need more information.",
+      "prompt": "We need more ___.",
+      "answers": [
+        "information"
+      ]
+    },
+    {
+      "id": "g021",
+      "category": "名詞・冠詞・数量",
+      "title": "不可算名詞advice",
+      "explanation": "adviceを一件と数えるときはa piece ofを使います。",
+      "example": "She gave me a piece of advice.",
+      "prompt": "She gave me a ___ of advice.",
+      "answers": [
+        "piece"
+      ]
+    },
+    {
+      "id": "g022",
+      "category": "名詞・冠詞・数量",
+      "title": "複数名詞の一致",
+      "explanation": "複数主語には原則として複数形の動詞を合わせます。",
+      "example": "The results are clear.",
+      "prompt": "The results ___ clear.",
+      "answers": [
+        "are"
+      ]
+    },
+    {
+      "id": "g023",
+      "category": "名詞・冠詞・数量",
+      "title": "eachの一致",
+      "explanation": "eachを主語にした場合、通常は単数扱いです。",
+      "example": "Each student has a task.",
+      "prompt": "Each student ___ a task.",
+      "answers": [
+        "has"
+      ]
+    },
+    {
+      "id": "g024",
+      "category": "名詞・冠詞・数量",
+      "title": "fewとa few",
+      "explanation": "a fewは「少しはある」と肯定的に表します。",
+      "example": "I have a few questions.",
+      "prompt": "I have ___ questions.",
+      "answers": [
+        "a few"
+      ]
+    },
+    {
+      "id": "g025",
+      "category": "名詞・冠詞・数量",
+      "title": "littleとa little",
+      "explanation": "a littleは不可算名詞の「少しはある」を表します。",
+      "example": "We have a little time.",
+      "prompt": "We have ___ time.",
+      "answers": [
+        "a little"
+      ]
+    },
+    {
+      "id": "g026",
+      "category": "名詞・冠詞・数量",
+      "title": "muchとmany",
+      "explanation": "可算名詞の複数形にはmanyを使います。",
+      "example": "Many people joined.",
+      "prompt": "___ people joined.",
+      "answers": [
+        "Many"
+      ]
+    },
+    {
+      "id": "g027",
+      "category": "名詞・冠詞・数量",
+      "title": "数量のsome",
+      "explanation": "肯定文で不特定の数量を表すことができます。",
+      "example": "We found some evidence.",
+      "prompt": "We found ___ evidence.",
+      "answers": [
+        "some"
+      ]
+    },
+    {
+      "id": "g028",
+      "category": "名詞・冠詞・数量",
+      "title": "数量のany",
+      "explanation": "否定文で「少しも」を表すことがあります。",
+      "example": "We did not find any errors.",
+      "prompt": "We did not find ___ errors.",
+      "answers": [
+        "any"
+      ]
+    },
+    {
+      "id": "g029",
+      "category": "名詞・冠詞・数量",
+      "title": "所有格の名詞",
+      "explanation": "人の所有関係は名詞にアポストロフィとsを付けられます。",
+      "example": "This is Maya's idea.",
+      "prompt": "This is ___ idea.",
+      "answers": [
+        "Maya's"
+      ]
+    },
+    {
+      "id": "g030",
+      "category": "名詞・冠詞・数量",
+      "title": "複合名詞",
+      "explanation": "名詞が次の名詞を修飾する場合、前の名詞は通常単数形です。",
+      "example": "She studies language policy.",
+      "prompt": "She studies ___ policy.",
+      "answers": [
+        "language"
+      ]
+    },
+    {
+      "id": "g031",
+      "category": "代名詞・限定詞",
+      "title": "主格と目的格",
+      "explanation": "動詞の目的語には目的格の代名詞を使います。",
+      "example": "I called her yesterday.",
+      "prompt": "I called ___ yesterday.",
+      "answers": [
+        "her"
+      ]
+    },
+    {
+      "id": "g032",
+      "category": "代名詞・限定詞",
+      "title": "所有代名詞",
+      "explanation": "名詞を繰り返さず所有を表すときmineなどを使います。",
+      "example": "This notebook is mine.",
+      "prompt": "This notebook is ___.",
+      "answers": [
+        "mine"
+      ]
+    },
+    {
+      "id": "g033",
+      "category": "代名詞・限定詞",
+      "title": "再帰代名詞",
+      "explanation": "主語と目的語が同一人物なら再帰代名詞を使います。",
+      "example": "She taught herself coding.",
+      "prompt": "She taught ___ coding.",
+      "answers": [
+        "herself"
+      ]
+    },
+    {
+      "id": "g034",
+      "category": "代名詞・限定詞",
+      "title": "指示代名詞these",
+      "explanation": "近くの複数のものにはtheseを使います。",
+      "example": "These are my notes.",
+      "prompt": "___ are my notes.",
+      "answers": [
+        "These"
+      ]
+    },
+    {
+      "id": "g035",
+      "category": "代名詞・限定詞",
+      "title": "指示代名詞those",
+      "explanation": "遠くの複数のものにはthoseを使います。",
+      "example": "Those are useful examples.",
+      "prompt": "___ are useful examples.",
+      "answers": [
+        "Those"
+      ]
+    },
+    {
+      "id": "g036",
+      "category": "代名詞・限定詞",
+      "title": "oneによる代用",
+      "explanation": "同種の単数名詞の繰り返しをoneで避けられます。",
+      "example": "I prefer the blue one.",
+      "prompt": "I prefer the blue ___.",
+      "answers": [
+        "one"
+      ]
+    },
+    {
+      "id": "g037",
+      "category": "代名詞・限定詞",
+      "title": "onesによる代用",
+      "explanation": "同種の複数名詞の繰り返しをonesで避けられます。",
+      "example": "The small ones are cheaper.",
+      "prompt": "The small ___ are cheaper.",
+      "answers": [
+        "ones"
+      ]
+    },
+    {
+      "id": "g038",
+      "category": "代名詞・限定詞",
+      "title": "another",
+      "explanation": "anotherは別の一つを表します。",
+      "example": "Please give me another example.",
+      "prompt": "Please give me ___ example.",
+      "answers": [
+        "another"
+      ]
+    },
+    {
+      "id": "g039",
+      "category": "代名詞・限定詞",
+      "title": "the other",
+      "explanation": "二つのうち残りの一つはthe otherです。",
+      "example": "One answer is right; the other is wrong.",
+      "prompt": "One answer is right; ___ is wrong.",
+      "answers": [
+        "the other"
+      ]
+    },
+    {
+      "id": "g040",
+      "category": "代名詞・限定詞",
+      "title": "others",
+      "explanation": "othersは別の複数のものを名詞なしで表します。",
+      "example": "Some agreed; others disagreed.",
+      "prompt": "Some agreed; ___ disagreed.",
+      "answers": [
+        "others"
+      ]
+    },
+    {
+      "id": "g041",
+      "category": "代名詞・限定詞",
+      "title": "both",
+      "explanation": "bothは二者の両方を表します。",
+      "example": "Both options are possible.",
+      "prompt": "___ options are possible.",
+      "answers": [
+        "Both"
+      ]
+    },
+    {
+      "id": "g042",
+      "category": "代名詞・限定詞",
+      "title": "either",
+      "explanation": "eitherは二者のどちらか一方を表します。",
+      "example": "Either option is fine.",
+      "prompt": "___ option is fine.",
+      "answers": [
+        "Either"
+      ]
+    },
+    {
+      "id": "g043",
+      "category": "代名詞・限定詞",
+      "title": "neither",
+      "explanation": "neitherは二者のどちらも違うことを表します。",
+      "example": "Neither answer is correct.",
+      "prompt": "___ answer is correct.",
+      "answers": [
+        "Neither"
+      ]
+    },
+    {
+      "id": "g044",
+      "category": "代名詞・限定詞",
+      "title": "one another",
+      "explanation": "複数の人が互いに行うことを表します。",
+      "example": "They helped one another.",
+      "prompt": "They helped ___.",
+      "answers": [
+        "one another"
+      ]
+    },
+    {
+      "id": "g045",
+      "category": "代名詞・限定詞",
+      "title": "代名詞の指示対象",
+      "explanation": "代名詞がどの名詞を指すか明確にします。",
+      "example": "The students submitted their reports.",
+      "prompt": "The students submitted ___ reports.",
+      "answers": [
+        "their"
+      ]
+    },
+    {
+      "id": "g046",
+      "category": "時制・相",
+      "title": "現在形の習慣",
+      "explanation": "習慣や一般的事実は現在形で述べます。",
+      "example": "I study every day.",
+      "prompt": "I ___ every day.",
+      "answers": [
+        "study"
+      ]
+    },
+    {
+      "id": "g047",
+      "category": "時制・相",
+      "title": "三単現のs",
+      "explanation": "三人称単数の主語と現在形の動詞を一致させます。",
+      "example": "She studies every day.",
+      "prompt": "She ___ every day.",
+      "answers": [
+        "studies"
+      ]
+    },
+    {
+      "id": "g048",
+      "category": "時制・相",
+      "title": "過去形",
+      "explanation": "過去の完結した出来事は過去形を使います。",
+      "example": "I visited Kyoto last year.",
+      "prompt": "I ___ Kyoto last year.",
+      "answers": [
+        "visited"
+      ]
+    },
+    {
+      "id": "g049",
+      "category": "時制・相",
+      "title": "現在進行形",
+      "explanation": "進行中の出来事はbe動詞と現在分詞で表します。",
+      "example": "I am working now.",
+      "prompt": "I ___ now.",
+      "answers": [
+        "am working"
+      ]
+    },
+    {
+      "id": "g050",
+      "category": "時制・相",
+      "title": "過去進行形",
+      "explanation": "過去の特定時点で進行中だった行為を表します。",
+      "example": "I was reading at eight.",
+      "prompt": "I ___ at eight.",
+      "answers": [
+        "was reading"
+      ]
+    },
+    {
+      "id": "g051",
+      "category": "時制・相",
+      "title": "現在完了の経験",
+      "explanation": "現在までの経験をhaveと過去分詞で述べます。",
+      "example": "I have visited Osaka twice.",
+      "prompt": "I ___ Osaka twice.",
+      "answers": [
+        "have visited"
+      ]
+    },
+    {
+      "id": "g052",
+      "category": "時制・相",
+      "title": "現在完了の継続",
+      "explanation": "過去から現在まで続く状態を表します。",
+      "example": "She has lived here for years.",
+      "prompt": "She ___ here for years.",
+      "answers": [
+        "has lived"
+      ]
+    },
+    {
+      "id": "g053",
+      "category": "時制・相",
+      "title": "現在完了の完了",
+      "explanation": "現在に関係する完了を表します。",
+      "example": "They have finished the task.",
+      "prompt": "They ___ the task.",
+      "answers": [
+        "have finished"
+      ]
+    },
+    {
+      "id": "g054",
+      "category": "時制・相",
+      "title": "現在完了進行形",
+      "explanation": "過去から続いている行為を強調します。",
+      "example": "I have been studying all morning.",
+      "prompt": "I ___ all morning.",
+      "answers": [
+        "have been studying"
+      ]
+    },
+    {
+      "id": "g055",
+      "category": "時制・相",
+      "title": "過去完了",
+      "explanation": "過去の基準時点より前の出来事にhadと過去分詞を使います。",
+      "example": "She had left before I arrived.",
+      "prompt": "She ___ before I arrived.",
+      "answers": [
+        "had left"
+      ]
+    },
+    {
+      "id": "g056",
+      "category": "時制・相",
+      "title": "未来のwill",
+      "explanation": "その場での判断や予測にwillを使えます。",
+      "example": "I will call you tonight.",
+      "prompt": "I ___ you tonight.",
+      "answers": [
+        "will call"
+      ]
+    },
+    {
+      "id": "g057",
+      "category": "時制・相",
+      "title": "be going to",
+      "explanation": "前から決めた予定や根拠のある予測に使います。",
+      "example": "I am going to study tonight.",
+      "prompt": "I ___ tonight.",
+      "answers": [
+        "am going to study"
+      ]
+    },
+    {
+      "id": "g058",
+      "category": "時制・相",
+      "title": "現在進行形の予定",
+      "explanation": "手配した近い将来の予定に現在進行形を使えます。",
+      "example": "I am meeting her tomorrow.",
+      "prompt": "I ___ her tomorrow.",
+      "answers": [
+        "am meeting"
+      ]
+    },
+    {
+      "id": "g059",
+      "category": "時制・相",
+      "title": "未来完了",
+      "explanation": "未来の時点までの完了にwill haveと過去分詞を使います。",
+      "example": "I will have finished by noon.",
+      "prompt": "I ___ by noon.",
+      "answers": [
+        "will have finished"
+      ]
+    },
+    {
+      "id": "g060",
+      "category": "時制・相",
+      "title": "時を表す副詞節",
+      "explanation": "未来を指していてもwhen節などでは通常現在形を使います。",
+      "example": "I will call when I arrive.",
+      "prompt": "I will call when I ___.",
+      "answers": [
+        "arrive"
+      ]
+    },
+    {
+      "id": "g061",
+      "category": "助動詞・態",
+      "title": "canの能力",
+      "explanation": "canは能力や可能性を表します。",
+      "example": "She can swim.",
+      "prompt": "She ___ swim.",
+      "answers": [
+        "can"
+      ]
+    },
+    {
+      "id": "g062",
+      "category": "助動詞・態",
+      "title": "couldの丁寧な依頼",
+      "explanation": "couldを使うと依頼を丁寧にできます。",
+      "example": "Could you help me?",
+      "prompt": "___ you help me?",
+      "answers": [
+        "Could"
+      ]
+    },
+    {
+      "id": "g063",
+      "category": "助動詞・態",
+      "title": "mayの可能性",
+      "explanation": "mayは可能性を表します。",
+      "example": "It may rain tomorrow.",
+      "prompt": "It ___ rain tomorrow.",
+      "answers": [
+        "may"
+      ]
+    },
+    {
+      "id": "g064",
+      "category": "助動詞・態",
+      "title": "mightの可能性",
+      "explanation": "mightは確定していない可能性を示します。",
+      "example": "He might be late.",
+      "prompt": "He ___ be late.",
+      "answers": [
+        "might"
+      ]
+    },
+    {
+      "id": "g065",
+      "category": "助動詞・態",
+      "title": "mustの義務",
+      "explanation": "mustは強い義務を表します。",
+      "example": "You must submit the form.",
+      "prompt": "You ___ submit the form.",
+      "answers": [
+        "must"
+      ]
+    },
+    {
+      "id": "g066",
+      "category": "助動詞・態",
+      "title": "must notの禁止",
+      "explanation": "must notは「してはいけない」という禁止です。",
+      "example": "You must not enter.",
+      "prompt": "You ___ enter.",
+      "answers": [
+        "must not"
+      ]
+    },
+    {
+      "id": "g067",
+      "category": "助動詞・態",
+      "title": "do not have to",
+      "explanation": "義務がないことを表し、禁止とは異なります。",
+      "example": "You do not have to hurry.",
+      "prompt": "You ___ hurry.",
+      "answers": [
+        "do not have to"
+      ]
+    },
+    {
+      "id": "g068",
+      "category": "助動詞・態",
+      "title": "shouldの助言",
+      "explanation": "shouldで助言や適切さを表します。",
+      "example": "You should check your work.",
+      "prompt": "You ___ check your work.",
+      "answers": [
+        "should"
+      ]
+    },
+    {
+      "id": "g069",
+      "category": "助動詞・態",
+      "title": "wouldの丁寧な希望",
+      "explanation": "would like toは丁寧な希望を表します。",
+      "example": "I would like to ask a question.",
+      "prompt": "I ___ ask a question.",
+      "answers": [
+        "would like to"
+      ]
+    },
+    {
+      "id": "g070",
+      "category": "助動詞・態",
+      "title": "助動詞と完了形",
+      "explanation": "should haveと過去分詞で過去にすべきだったことを表します。",
+      "example": "I should have checked it.",
+      "prompt": "I ___ it.",
+      "answers": [
+        "should have checked"
+      ]
+    },
+    {
+      "id": "g071",
+      "category": "助動詞・態",
+      "title": "基本の受動態",
+      "explanation": "受動態はbe動詞と過去分詞で作ります。",
+      "example": "The report was written yesterday.",
+      "prompt": "The report ___ yesterday.",
+      "answers": [
+        "was written"
+      ]
+    },
+    {
+      "id": "g072",
+      "category": "助動詞・態",
+      "title": "現在完了の受動態",
+      "explanation": "have beenと過去分詞で現在完了の受動態を作ります。",
+      "example": "The results have been published.",
+      "prompt": "The results ___.",
+      "answers": [
+        "have been published"
+      ]
+    },
+    {
+      "id": "g073",
+      "category": "助動詞・態",
+      "title": "助動詞の受動態",
+      "explanation": "助動詞の後はbeと過去分詞を置きます。",
+      "example": "The file must be saved.",
+      "prompt": "The file ___ saved.",
+      "answers": [
+        "must be"
+      ]
+    },
+    {
+      "id": "g074",
+      "category": "助動詞・態",
+      "title": "受動態のby",
+      "explanation": "動作主を示す必要がある場合はbyを使えます。",
+      "example": "The song was composed by her.",
+      "prompt": "The song was composed ___ her.",
+      "answers": [
+        "by"
+      ]
+    },
+    {
+      "id": "g075",
+      "category": "助動詞・態",
+      "title": "使役のmake",
+      "explanation": "makeの目的格補語には動詞の原形を置きます。",
+      "example": "The news made me smile.",
+      "prompt": "The news made me ___.",
+      "answers": [
+        "smile"
+      ]
+    },
+    {
+      "id": "g076",
+      "category": "不定詞・動名詞",
+      "title": "目的の不定詞",
+      "explanation": "目的を表すto不定詞を使います。",
+      "example": "I went there to learn.",
+      "prompt": "I went there ___.",
+      "answers": [
+        "to learn"
+      ]
+    },
+    {
+      "id": "g077",
+      "category": "不定詞・動名詞",
+      "title": "名詞用法の不定詞",
+      "explanation": "to不定詞は文の主語にもなれます。",
+      "example": "To learn takes time.",
+      "prompt": "___ takes time.",
+      "answers": [
+        "To learn"
+      ]
+    },
+    {
+      "id": "g078",
+      "category": "不定詞・動名詞",
+      "title": "形容詞用法の不定詞",
+      "explanation": "名詞の後ろに置いて用途などを説明できます。",
+      "example": "I have a question to ask.",
+      "prompt": "I have a question ___.",
+      "answers": [
+        "to ask"
+      ]
+    },
+    {
+      "id": "g079",
+      "category": "不定詞・動名詞",
+      "title": "動名詞の主語",
+      "explanation": "動名詞は名詞のように主語になれます。",
+      "example": "Reading helps me relax.",
+      "prompt": "___ helps me relax.",
+      "answers": [
+        "Reading"
+      ]
+    },
+    {
+      "id": "g080",
+      "category": "不定詞・動名詞",
+      "title": "enjoyと動名詞",
+      "explanation": "enjoyの目的語には通常動名詞を置きます。",
+      "example": "I enjoy writing essays.",
+      "prompt": "I enjoy ___ essays.",
+      "answers": [
+        "writing"
+      ]
+    },
+    {
+      "id": "g081",
+      "category": "不定詞・動名詞",
+      "title": "wantと不定詞",
+      "explanation": "wantの後には通常to不定詞を置きます。",
+      "example": "I want to improve.",
+      "prompt": "I want ___.",
+      "answers": [
+        "to improve"
+      ]
+    },
+    {
+      "id": "g082",
+      "category": "不定詞・動名詞",
+      "title": "avoidと動名詞",
+      "explanation": "avoidの後には通常動名詞を置きます。",
+      "example": "Avoid making assumptions.",
+      "prompt": "Avoid ___ assumptions.",
+      "answers": [
+        "making"
+      ]
+    },
+    {
+      "id": "g083",
+      "category": "不定詞・動名詞",
+      "title": "decideと不定詞",
+      "explanation": "decideの後にはto不定詞を置けます。",
+      "example": "She decided to apply.",
+      "prompt": "She decided ___.",
+      "answers": [
+        "to apply"
+      ]
+    },
+    {
+      "id": "g084",
+      "category": "不定詞・動名詞",
+      "title": "前置詞の後の動名詞",
+      "explanation": "前置詞の後に動詞を置くなら動名詞にします。",
+      "example": "He is good at explaining things.",
+      "prompt": "He is good at ___ things.",
+      "answers": [
+        "explaining"
+      ]
+    },
+    {
+      "id": "g085",
+      "category": "不定詞・動名詞",
+      "title": "look forward to",
+      "explanation": "このtoは前置詞なので後には動名詞を置きます。",
+      "example": "I look forward to meeting you.",
+      "prompt": "I look forward to ___ you.",
+      "answers": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "g086",
+      "category": "不定詞・動名詞",
+      "title": "stop doing",
+      "explanation": "stop doingは行為をやめることを表します。",
+      "example": "She stopped smoking.",
+      "prompt": "She stopped ___.",
+      "answers": [
+        "smoking"
+      ]
+    },
+    {
+      "id": "g087",
+      "category": "不定詞・動名詞",
+      "title": "stop to do",
+      "explanation": "stop to doは別の行為のために立ち止まることです。",
+      "example": "She stopped to rest.",
+      "prompt": "She stopped ___.",
+      "answers": [
+        "to rest"
+      ]
+    },
+    {
+      "id": "g088",
+      "category": "不定詞・動名詞",
+      "title": "remember doing",
+      "explanation": "remember doingは過去にした行為を覚えていることです。",
+      "example": "I remember meeting him.",
+      "prompt": "I remember ___ him.",
+      "answers": [
+        "meeting"
+      ]
+    },
+    {
+      "id": "g089",
+      "category": "不定詞・動名詞",
+      "title": "remember to do",
+      "explanation": "remember to doはこれからすることを忘れないことです。",
+      "example": "Remember to save the file.",
+      "prompt": "Remember ___ the file.",
+      "answers": [
+        "to save"
+      ]
+    },
+    {
+      "id": "g090",
+      "category": "不定詞・動名詞",
+      "title": "意味上の主語for",
+      "explanation": "to不定詞の行為者をforで示せます。",
+      "example": "It is hard for me to wait.",
+      "prompt": "It is hard ___ to wait.",
+      "answers": [
+        "for me"
+      ]
+    },
+    {
+      "id": "g091",
+      "category": "分詞・修飾",
+      "title": "現在分詞の後置修飾",
+      "explanation": "進行中の動作を名詞の後ろから説明します。",
+      "example": "The person standing there is my friend.",
+      "prompt": "The person ___ is my friend.",
+      "answers": [
+        "standing there"
+      ]
+    },
+    {
+      "id": "g092",
+      "category": "分詞・修飾",
+      "title": "過去分詞の後置修飾",
+      "explanation": "受け身の関係を名詞の後ろから説明します。",
+      "example": "The book written by her sold well.",
+      "prompt": "The book ___ sold well.",
+      "answers": [
+        "written by her"
+      ]
+    },
+    {
+      "id": "g093",
+      "category": "分詞・修飾",
+      "title": "興味を引くinteresting",
+      "explanation": "原因となる物には通常interestingを使います。",
+      "example": "The lecture was interesting.",
+      "prompt": "The lecture was ___.",
+      "answers": [
+        "interesting"
+      ]
+    },
+    {
+      "id": "g094",
+      "category": "分詞・修飾",
+      "title": "興味を持つinterested",
+      "explanation": "感情を抱く人には通常interestedを使います。",
+      "example": "I was interested in the topic.",
+      "prompt": "I was ___ in the topic.",
+      "answers": [
+        "interested"
+      ]
+    },
+    {
+      "id": "g095",
+      "category": "分詞・修飾",
+      "title": "現在分詞構文",
+      "explanation": "主節と同じ主語の同時動作などを表せます。",
+      "example": "Walking home, I called her.",
+      "prompt": "___, I called her.",
+      "answers": [
+        "Walking home"
+      ]
+    },
+    {
+      "id": "g096",
+      "category": "分詞・修飾",
+      "title": "過去分詞構文",
+      "explanation": "主節の主語が受ける状態を示します。",
+      "example": "Written clearly, the report is easy to read.",
+      "prompt": "___, the report is easy to read.",
+      "answers": [
+        "Written clearly"
+      ]
+    },
+    {
+      "id": "g097",
+      "category": "分詞・修飾",
+      "title": "完了分詞構文",
+      "explanation": "主節より先に終えた行為を表します。",
+      "example": "Having finished the task, she left.",
+      "prompt": "___, she left.",
+      "answers": [
+        "Having finished the task"
+      ]
+    },
+    {
+      "id": "g098",
+      "category": "分詞・修飾",
+      "title": "付帯状況with",
+      "explanation": "withと名詞と分詞で付帯状況を示せます。",
+      "example": "She sat with her arms crossed.",
+      "prompt": "She sat with her arms ___.",
+      "answers": [
+        "crossed"
+      ]
+    },
+    {
+      "id": "g099",
+      "category": "分詞・修飾",
+      "title": "形容詞の前置修飾",
+      "explanation": "単独の形容詞は通常名詞の前に置きます。",
+      "example": "It was a useful lesson.",
+      "prompt": "It was a ___ lesson.",
+      "answers": [
+        "useful"
+      ]
+    },
+    {
+      "id": "g100",
+      "category": "分詞・修飾",
+      "title": "副詞による動詞の修飾",
+      "explanation": "動作の様子は副詞で示します。",
+      "example": "She explained it clearly.",
+      "prompt": "She explained it ___.",
+      "answers": [
+        "clearly"
+      ]
+    },
+    {
+      "id": "g101",
+      "category": "分詞・修飾",
+      "title": "形容詞と副詞",
+      "explanation": "be動詞の補語には形容詞を使います。",
+      "example": "Her explanation was clear.",
+      "prompt": "Her explanation was ___.",
+      "answers": [
+        "clear"
+      ]
+    },
+    {
+      "id": "g102",
+      "category": "分詞・修飾",
+      "title": "程度を表す副詞",
+      "explanation": "veryなどは形容詞の程度を変えます。",
+      "example": "The problem is very difficult.",
+      "prompt": "The problem is ___ difficult.",
+      "answers": [
+        "very"
+      ]
+    },
+    {
+      "id": "g103",
+      "category": "分詞・修飾",
+      "title": "名詞節のthat",
+      "explanation": "that節は動詞の目的語になります。",
+      "example": "I think that the plan will work.",
+      "prompt": "I think ___ the plan will work.",
+      "answers": [
+        "that"
+      ]
+    },
+    {
+      "id": "g104",
+      "category": "分詞・修飾",
+      "title": "同格のthat節",
+      "explanation": "名詞の内容をthat節で詳しく述べます。",
+      "example": "The claim that prices fell is false.",
+      "prompt": "The claim ___ prices fell is false.",
+      "answers": [
+        "that"
+      ]
+    },
+    {
+      "id": "g105",
+      "category": "分詞・修飾",
+      "title": "形式目的語it",
+      "explanation": "長い目的語を後ろに置くためitを使います。",
+      "example": "I find it hard to concentrate.",
+      "prompt": "I find ___ hard to concentrate.",
+      "answers": [
+        "it"
+      ]
+    },
+    {
+      "id": "g106",
+      "category": "関係詞・比較",
+      "title": "主格のwho",
+      "explanation": "人を説明する関係代名詞whoは節の主語になります。",
+      "example": "The teacher who helped me is here.",
+      "prompt": "The teacher ___ helped me is here.",
+      "answers": [
+        "who"
+      ]
+    },
+    {
+      "id": "g107",
+      "category": "関係詞・比較",
+      "title": "主格のwhich",
+      "explanation": "物を説明する関係代名詞whichは節の主語になります。",
+      "example": "The book which changed my mind is here.",
+      "prompt": "The book ___ changed my mind is here.",
+      "answers": [
+        "which"
+      ]
+    },
+    {
+      "id": "g108",
+      "category": "関係詞・比較",
+      "title": "目的格のthat",
+      "explanation": "目的語となる関係代名詞thatは省略もできます。",
+      "example": "This is the book that I read.",
+      "prompt": "This is the book ___ I read.",
+      "answers": [
+        "that"
+      ]
+    },
+    {
+      "id": "g109",
+      "category": "関係詞・比較",
+      "title": "所有格のwhose",
+      "explanation": "whoseは関係節内で所有関係を示します。",
+      "example": "I met a student whose work impressed me.",
+      "prompt": "I met a student ___ work impressed me.",
+      "answers": [
+        "whose"
+      ]
+    },
+    {
+      "id": "g110",
+      "category": "関係詞・比較",
+      "title": "非制限用法のwhich",
+      "explanation": "カンマ付きのwhich節は補足情報を加えます。",
+      "example": "The plan, which was revised, worked.",
+      "prompt": "The plan, ___ was revised, worked.",
+      "answers": [
+        "which"
+      ]
+    },
+    {
+      "id": "g111",
+      "category": "関係詞・比較",
+      "title": "関係副詞where",
+      "explanation": "場所を説明する関係節にwhereを使えます。",
+      "example": "This is the room where we met.",
+      "prompt": "This is the room ___ we met.",
+      "answers": [
+        "where"
+      ]
+    },
+    {
+      "id": "g112",
+      "category": "関係詞・比較",
+      "title": "関係副詞when",
+      "explanation": "時を説明する関係節にwhenを使えます。",
+      "example": "I remember the day when we met.",
+      "prompt": "I remember the day ___ we met.",
+      "answers": [
+        "when"
+      ]
+    },
+    {
+      "id": "g113",
+      "category": "関係詞・比較",
+      "title": "比較級than",
+      "explanation": "二つのものを比べるとき比較級とthanを使います。",
+      "example": "This task is harder than that one.",
+      "prompt": "This task is harder ___ that one.",
+      "answers": [
+        "than"
+      ]
+    },
+    {
+      "id": "g114",
+      "category": "関係詞・比較",
+      "title": "最上級",
+      "explanation": "三つ以上の中で一番を示す場合に使います。",
+      "example": "This is the best option.",
+      "prompt": "This is the ___ option.",
+      "answers": [
+        "best"
+      ]
+    },
+    {
+      "id": "g115",
+      "category": "関係詞・比較",
+      "title": "as ... as",
+      "explanation": "同程度の比較にasとasを使います。",
+      "example": "The second test is as hard as the first.",
+      "prompt": "The second test is ___ hard ___ the first.",
+      "answers": [
+        "as",
+        "as"
+      ]
+    },
+    {
+      "id": "g116",
+      "category": "関係詞・比較",
+      "title": "less than",
+      "explanation": "程度が小さいことをless thanで示します。",
+      "example": "This approach is less expensive than the other.",
+      "prompt": "This approach is ___ expensive than the other.",
+      "answers": [
+        "less"
+      ]
+    },
+    {
+      "id": "g117",
+      "category": "関係詞・比較",
+      "title": "the 比較級, the 比較級",
+      "explanation": "一方が増減すると他方も変わる関係を表します。",
+      "example": "The more you practice, the better you become.",
+      "prompt": "___ more you practice, ___ better you become.",
+      "answers": [
+        "The",
+        "the"
+      ]
+    },
+    {
+      "id": "g118",
+      "category": "関係詞・比較",
+      "title": "倍数比較",
+      "explanation": "倍数はtwice as ... asなどで示せます。",
+      "example": "This box is twice as heavy as that one.",
+      "prompt": "This box is ___ as heavy as that one.",
+      "answers": [
+        "twice"
+      ]
+    },
+    {
+      "id": "g119",
+      "category": "関係詞・比較",
+      "title": "比較対象の一致",
+      "explanation": "比べる対象を対応させ、than that ofなどで重複を避けます。",
+      "example": "Her score is higher than that of her classmate.",
+      "prompt": "Her score is higher than ___ of her classmate.",
+      "answers": [
+        "that"
+      ]
+    },
+    {
+      "id": "g120",
+      "category": "関係詞・比較",
+      "title": "one of the 最上級",
+      "explanation": "one ofの後は複数名詞を置きます。",
+      "example": "It is one of the most useful tools.",
+      "prompt": "It is one of the most useful ___.",
+      "answers": [
+        "tools"
+      ]
+    },
+    {
+      "id": "g121",
+      "category": "条件・仮定法",
+      "title": "現実的条件のif",
+      "explanation": "実現可能な条件はifと現在形、主節にwillなどを使います。",
+      "example": "If it rains, we will stay home.",
+      "prompt": "If it ___, we will stay home.",
+      "answers": [
+        "rains"
+      ]
+    },
+    {
+      "id": "g122",
+      "category": "条件・仮定法",
+      "title": "一般的条件",
+      "explanation": "一般的事実ではif節と主節の両方を現在形にできます。",
+      "example": "If water freezes, it expands.",
+      "prompt": "If water ___, it expands.",
+      "answers": [
+        "freezes"
+      ]
+    },
+    {
+      "id": "g123",
+      "category": "条件・仮定法",
+      "title": "仮定法過去",
+      "explanation": "現在の事実に反する仮定に過去形を使います。",
+      "example": "If I had more time, I would read more.",
+      "prompt": "If I ___ more time, I would read more.",
+      "answers": [
+        "had"
+      ]
+    },
+    {
+      "id": "g124",
+      "category": "条件・仮定法",
+      "title": "仮定法のwere",
+      "explanation": "形式的な文体では仮定法で主語に関係なくwereを使います。",
+      "example": "If I were you, I would ask.",
+      "prompt": "If I ___ you, I would ask.",
+      "answers": [
+        "were"
+      ]
+    },
+    {
+      "id": "g125",
+      "category": "条件・仮定法",
+      "title": "仮定法過去完了",
+      "explanation": "過去の事実に反する仮定にはhadと過去分詞を使います。",
+      "example": "If I had known, I would have helped.",
+      "prompt": "If I ___, I would have helped.",
+      "answers": [
+        "had known"
+      ]
+    },
+    {
+      "id": "g126",
+      "category": "条件・仮定法",
+      "title": "混合仮定法",
+      "explanation": "過去の条件が現在の結果に影響する形もあります。",
+      "example": "If I had studied, I would know now.",
+      "prompt": "If I ___, I would know now.",
+      "answers": [
+        "had studied"
+      ]
+    },
+    {
+      "id": "g127",
+      "category": "条件・仮定法",
+      "title": "unless",
+      "explanation": "unlessは「もし〜でないなら」を表します。",
+      "example": "Unless you hurry, you will miss it.",
+      "prompt": "___ you hurry, you will miss it.",
+      "answers": [
+        "Unless"
+      ]
+    },
+    {
+      "id": "g128",
+      "category": "条件・仮定法",
+      "title": "provided that",
+      "explanation": "provided thatは条件を明示します。",
+      "example": "You may join provided that you register.",
+      "prompt": "You may join ___ you register.",
+      "answers": [
+        "provided that"
+      ]
+    },
+    {
+      "id": "g129",
+      "category": "条件・仮定法",
+      "title": "in case",
+      "explanation": "in caseは起こり得ることへの備えを示します。",
+      "example": "Take an umbrella in case it rains.",
+      "prompt": "Take an umbrella ___ it rains.",
+      "answers": [
+        "in case"
+      ]
+    },
+    {
+      "id": "g130",
+      "category": "条件・仮定法",
+      "title": "wishと現在の仮定",
+      "explanation": "現在と異なる願望をwishと過去形で表せます。",
+      "example": "I wish I knew the answer.",
+      "prompt": "I wish I ___ the answer.",
+      "answers": [
+        "knew"
+      ]
+    },
+    {
+      "id": "g131",
+      "category": "条件・仮定法",
+      "title": "wishと過去の仮定",
+      "explanation": "過去への後悔をwishと過去完了で表せます。",
+      "example": "I wish I had asked earlier.",
+      "prompt": "I wish I ___ earlier.",
+      "answers": [
+        "had asked"
+      ]
+    },
+    {
+      "id": "g132",
+      "category": "条件・仮定法",
+      "title": "as if",
+      "explanation": "事実と異なる様子はas ifと仮定法で表せます。",
+      "example": "He talks as if he knew everything.",
+      "prompt": "He talks ___ he knew everything.",
+      "answers": [
+        "as if"
+      ]
+    },
+    {
+      "id": "g133",
+      "category": "条件・仮定法",
+      "title": "ifの省略と倒置",
+      "explanation": "形式的な文体ではHad I ...のようにifを省けます。",
+      "example": "Had I known, I would have called.",
+      "prompt": "___ I known, I would have called.",
+      "answers": [
+        "Had"
+      ]
+    },
+    {
+      "id": "g134",
+      "category": "条件・仮定法",
+      "title": "withoutと仮定",
+      "explanation": "withoutは「もし〜がなければ」の意味を持つ場合があります。",
+      "example": "Without your help, I would fail.",
+      "prompt": "___ your help, I would fail.",
+      "answers": [
+        "Without"
+      ]
+    },
+    {
+      "id": "g135",
+      "category": "条件・仮定法",
+      "title": "otherwiseと仮定",
+      "explanation": "otherwiseは「そうでなければ」の結果を示せます。",
+      "example": "I left early; otherwise, I would have missed it.",
+      "prompt": "I left early; ___, I would have missed it.",
+      "answers": [
+        "otherwise"
+      ]
+    },
+    {
+      "id": "g136",
+      "category": "論理接続・高度構文",
+      "title": "理由のbecause",
+      "explanation": "because節は理由を示します。",
+      "example": "I stayed home because I was sick.",
+      "prompt": "I stayed home ___ I was sick.",
+      "answers": [
+        "because"
+      ]
+    },
+    {
+      "id": "g137",
+      "category": "論理接続・高度構文",
+      "title": "譲歩のalthough",
+      "explanation": "although節は予想に反する結果を導きます。",
+      "example": "Although it was late, we continued.",
+      "prompt": "___ it was late, we continued.",
+      "answers": [
+        "Although"
+      ]
+    },
+    {
+      "id": "g138",
+      "category": "論理接続・高度構文",
+      "title": "対比のwhereas",
+      "explanation": "whereasは二つの事柄を対比します。",
+      "example": "The first plan is cheap, whereas the second is fast.",
+      "prompt": "The first plan is cheap, ___ the second is fast.",
+      "answers": [
+        "whereas"
+      ]
+    },
+    {
+      "id": "g139",
+      "category": "論理接続・高度構文",
+      "title": "目的のso that",
+      "explanation": "so that節は目的を示します。",
+      "example": "I spoke slowly so that everyone could follow.",
+      "prompt": "I spoke slowly ___ everyone could follow.",
+      "answers": [
+        "so that"
+      ]
+    },
+    {
+      "id": "g140",
+      "category": "論理接続・高度構文",
+      "title": "結果のso ... that",
+      "explanation": "程度が結果につながることを表します。",
+      "example": "It was so loud that I left.",
+      "prompt": "It was ___ loud ___ I left.",
+      "answers": [
+        "so",
+        "that"
+      ]
+    },
+    {
+      "id": "g141",
+      "category": "論理接続・高度構文",
+      "title": "逆接のhowever",
+      "explanation": "howeverは前文と対照的な内容を導きます。",
+      "example": "It was difficult. However, we succeeded.",
+      "prompt": "It was difficult. ___, we succeeded.",
+      "answers": [
+        "However"
+      ]
+    },
+    {
+      "id": "g142",
+      "category": "論理接続・高度構文",
+      "title": "追加のmoreover",
+      "explanation": "moreoverは情報を付け加える文頭副詞です。",
+      "example": "The plan is cheap. Moreover, it is practical.",
+      "prompt": "The plan is cheap. ___, it is practical.",
+      "answers": [
+        "Moreover"
+      ]
+    },
+    {
+      "id": "g143",
+      "category": "論理接続・高度構文",
+      "title": "帰結のtherefore",
+      "explanation": "thereforeは前の内容から導く結論を示します。",
+      "example": "The data are incomplete. Therefore, we cannot conclude.",
+      "prompt": "The data are incomplete. ___, we cannot conclude.",
+      "answers": [
+        "Therefore"
+      ]
+    },
+    {
+      "id": "g144",
+      "category": "論理接続・高度構文",
+      "title": "具体例のfor example",
+      "explanation": "for exampleは具体例を導きます。",
+      "example": "Some tools are free. For example, this one is free.",
+      "prompt": "Some tools are free. ___, this one is free.",
+      "answers": [
+        "For example"
+      ]
+    },
+    {
+      "id": "g145",
+      "category": "論理接続・高度構文",
+      "title": "限定のnot necessarily",
+      "explanation": "not necessarilyは必ずしもそうではないことを示します。",
+      "example": "A high score does not necessarily mean mastery.",
+      "prompt": "A high score does ___ mean mastery.",
+      "answers": [
+        "not necessarily"
+      ]
+    },
+    {
+      "id": "g146",
+      "category": "論理接続・高度構文",
+      "title": "慎重な主張のmay",
+      "explanation": "研究や説明で断定を避ける場合mayを使えます。",
+      "example": "This result may suggest a pattern.",
+      "prompt": "This result ___ suggest a pattern.",
+      "answers": [
+        "may"
+      ]
+    },
+    {
+      "id": "g147",
+      "category": "論理接続・高度構文",
+      "title": "名詞化",
+      "explanation": "動詞に代えて名詞を主語にし、情報を凝縮できます。",
+      "example": "The analysis revealed a trend.",
+      "prompt": "The ___ revealed a trend.",
+      "answers": [
+        "analysis"
+      ]
+    },
+    {
+      "id": "g148",
+      "category": "論理接続・高度構文",
+      "title": "強調構文it is ... that",
+      "explanation": "焦点を当てる語句をit isとthatで挟めます。",
+      "example": "It is practice that makes the difference.",
+      "prompt": "It is practice ___ makes the difference.",
+      "answers": [
+        "that"
+      ]
+    },
+    {
+      "id": "g149",
+      "category": "論理接続・高度構文",
+      "title": "only afterの倒置",
+      "explanation": "only afterを文頭に出すと主節で倒置が起こります。",
+      "example": "Only after the test did I notice the error.",
+      "prompt": "Only after the test ___ I notice the error.",
+      "answers": [
+        "did"
+      ]
+    },
+    {
+      "id": "g150",
+      "category": "論理接続・高度構文",
+      "title": "譲歩のeven though",
+      "explanation": "even thoughは事実を認めたうえで対比します。",
+      "example": "Even though it was hard, she continued.",
+      "prompt": "___ it was hard, she continued.",
+      "answers": [
+        "Even though"
+      ]
+    }
+  ]
+}
