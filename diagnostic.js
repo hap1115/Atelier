@@ -24,6 +24,7 @@ function renderResult(diagnosis) {
   for (const item of diagnosis.evidence) add(`${names[item.id]}：${labels[item.status]}${item.quote ? `「${item.quote}」` : ''}。${item.note}`);
   add(`次に伸ばす文法：${diagnosis.grammarUpgrade}`);
   add(`語彙・表現：${diagnosis.vocabularyUpgrade}`);
+  add(`一段上げた表現例：${diagnosis.upgradedExample}`);
   add(`次の一歩：${diagnosis.nextStep}`);
   $('diagnostic-next').hidden = !nextTarget(data.probes.map((x) => x.target), state.records);
   renderMap();

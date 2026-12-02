@@ -23,7 +23,7 @@ test('unobserved is not marked weak; two distinct successful contexts can clear 
 });
 test('diagnosis rejects unsupported quotations and accepts actual evidence', async () => {
   const body = { prompt: '英語で経験を書く', english: 'I have studied English since last year, and I enjoy it.', targets: ['g052'] };
-  const feedback = { overview: '継続を表現できています。', evidence: [{ id: 'g052', status: 'correct', quote: 'have studied English since last year', note: '継続が適切です。' }], grammarUpgrade: '理由を追加する', vocabularyUpgrade: 'enjoyの言い換え', nextStep: '別の文で試す' };
+  const feedback = { overview: '継続を表現できています。', evidence: [{ id: 'g052', status: 'correct', quote: 'have studied English since last year', note: '継続が適切です。' }], grammarUpgrade: '理由を追加する', vocabularyUpgrade: 'enjoyの言い換え', upgradedExample: 'I have been studying English consistently since last year.', nextStep: '別の文で試す' };
   let sent;
   const fetcher = async (_url, options) => { sent = JSON.parse(options.body); return { ok: true, json: async () => ({ output: [{ content: [{ type: 'output_text', text: JSON.stringify(feedback) }] }] }) }; };
   assert.deepEqual(await handleDiagnostic(body, 'sk-test123456789', fetcher), feedback);
