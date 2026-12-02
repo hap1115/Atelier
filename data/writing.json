@@ -1,0 +1,22 @@
+[
+  {"id":"w01","focus":"現在完了","japanese":"私は昨年から英語を勉強しています。","sample":"I have studied English since last year."},
+  {"id":"w02","focus":"関係代名詞","japanese":"昨日読んだ本はとても面白かったです。","sample":"The book I read yesterday was very interesting."},
+  {"id":"w03","focus":"仮定法過去","japanese":"もっと時間があれば、毎日ピアノを練習するのに。","sample":"If I had more time, I would practice the piano every day."},
+  {"id":"w04","focus":"受動態","japanese":"この研究は多くの学生に読まれています。","sample":"This study is read by many students."},
+  {"id":"w05","focus":"不定詞","japanese":"私は英作文を上達させるために毎日練習しています。","sample":"I practice every day to improve my English writing."},
+  {"id":"w06","focus":"譲歩","japanese":"難しかったけれど、私は課題を最後までやり遂げました。","sample":"Although it was difficult, I completed the assignment."},
+  {"id":"w07","focus":"比較級","japanese":"この方法は前の方法より効果的です。","sample":"This method is more effective than the previous one."},
+  {"id":"w08","focus":"間接疑問文","japanese":"その授業がいつ始まるのか知っていますか。","sample":"Do you know when the class starts?"},
+  {"id":"w09","focus":"助動詞","japanese":"出発前に予定を確認したほうがいいです。","sample":"You should check the schedule before leaving."},
+  {"id":"w10","focus":"現在完了進行形","japanese":"私は今朝からこのレポートを書いています。","sample":"I have been writing this report since this morning."},
+  {"id":"w11","focus":"動名詞","japanese":"新しい言語を学ぶことは楽しいです。","sample":"Learning a new language is enjoyable."},
+  {"id":"w12","focus":"条件節","japanese":"明日雨が降れば、イベントは延期されます。","sample":"If it rains tomorrow, the event will be postponed."},
+  {"id":"w13","focus":"名詞節","japanese":"その計画が成功するかどうかはまだ分かりません。","sample":"We do not yet know whether the plan will succeed."},
+  {"id":"w14","focus":"比較と数量","japanese":"今年は昨年より多くの人が参加しました。","sample":"More people participated this year than last year."},
+  {"id":"w15","focus":"過去完了","japanese":"私が着いたとき、会議はすでに始まっていました。","sample":"The meeting had already started when I arrived."},
+  {"id":"w16","focus":"目的を表すso that","japanese":"全員が理解できるように、私はゆっくり説明しました。","sample":"I explained it slowly so that everyone could understand."},
+  {"id":"w17","focus":"慎重な主張","japanese":"この結果は学習時間が重要であることを示唆しているかもしれません。","sample":"This result may suggest that study time is important."},
+  {"id":"w18","focus":"関係副詞","japanese":"これは私が初めてプログラミングを学んだ場所です。","sample":"This is the place where I first learned programming."},
+  {"id":"w19","focus":"仮定法過去完了","japanese":"もっと早く知っていたら、私は手伝えたのに。","sample":"If I had known earlier, I could have helped."},
+  {"id":"w20","focus":"論理接続","japanese":"費用は高いです。しかし、その方法には利点があります。","sample":"The cost is high. However, the method has advantages."}
+]
