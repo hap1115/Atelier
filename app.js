@@ -101,7 +101,7 @@ elements['copy-example'].addEventListener('click', async () => {
 window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (data?.lessons.some((item) => item.id === id)) selectLesson(id); });
 
 try {
-  const response = await fetch('/data/grammar.json');
+  const response = await fetch('./data/grammar.json');
   if (!response.ok) throw new Error('catalog unavailable');
   data = await response.json();
   elements['hero-count'].textContent = data.lessons.length;
