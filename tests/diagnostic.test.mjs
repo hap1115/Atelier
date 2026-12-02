@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { applyEvidence, nextTarget, targetState } from '../diagnostic-state.js';
+import { handleDiagnostic } from '../scripts/serve.mjs';
+const data = JSON.parse(readFileSync(new URL('../data/diagnostic.json', import.meta.url)));
+test('diagnostic prompts and probes map to real grammar lessons', () => {
+  const catalog = JSON.parse(readFileSync(new URL('../data/grammar.json', import.meta.url)));
+  const ids = new Set(catalog.lessons.map((x) => x.id));
+  for (const prompt of data.open) { assert.ok(prompt.prompt); assert.ok(prompt.targets.every((id) => ids.has(id))); }
+  for (const probe of data.probes) { assert.ok(ids.has(probe.target)); assert.ok(probe.prompt && probe.alternate && probe.prompt !== probe.alternate); }
+});
+test('unobserved is not marked weak; two distinct successful contexts can clear an issue', () => {
+  let state = applyEvidence({}, [{ id: 'g052', status: 'unobserved', quote: '', note: '未使用' }], 10);
+  assert.equal(targetState(state.g052), '未確認');
+  state = applyEvidence(state, [{ id: 'g052', status: 'issue', quote: 'I study', note: '時制' }], 20);
+  assert.equal(nextTarget(['g052'], state), 'g052');
+  state = applyEvidence(state, [{ id: 'g052', status: 'correct', quote: 'have studied', note: '適切' }], 30);
+  assert.equal(targetState(state.g052), '別の文脈で再確認');
+  state = applyEvidence(state, [{ id: 'g052', status: 'correct', quote: 'have learned', note: '適切' }], 40);
+  assert.equal(targetState(state.g052), 'いったん習得');
+  assert.equal(nextTarget(['g052'], state), null);
+});
+test('diagnosis rejects unsupported quotations and accepts actual evidence', async () => {
+  const body = { prompt: '英語で経験を書く', english: 'I have studied English since last year, and I enjoy it.', targets: ['g052'] };
+  const feedback = { overview: '継続を表現できています。', evidence: [{ id: 'g052', status: 'correct', quote: 'have studied English since last year', note: '継続が適切です。' }], grammarUpgrade: '理由を追加する', vocabularyUpgrade: 'enjoyの言い換え', nextStep: '別の文で試す' };
+  let sent;
+  const fetcher = async (_url, options) => { sent = JSON.parse(options.body); return { ok: true, json: async () => ({ output: [{ content: [{ type: 'output_text', text: JSON.stringify(feedback) }] }] }) }; };
+  assert.deepEqual(await handleDiagnostic(body, 'sk-test123456789', fetcher), feedback);
+  assert.equal(sent.store, false);
+  feedback.evidence[0].quote = 'not present in the writing';
+  await assert.rejects(handleDiagnostic(body, 'sk-test123456789', fetcher), /invalid_output/);
+});

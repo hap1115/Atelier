@@ -1,0 +1,75 @@
+import { diagnosticKey, applyEvidence, nextTarget, targetState } from './diagnostic-state.js';
+const $ = (id) => document.getElementById(id);
+const labels = { correct: '正しく使えた', issue: '使い方を確認', unobserved: '今回は未確認' };
+let data;
+let names = {};
+let state = (() => { try { const value = JSON.parse(localStorage.getItem(diagnosticKey)); return value && typeof value === 'object' && value.records && Array.isArray(value.attempts) ? value : { records: {}, attempts: [] }; } catch { return { records: {}, attempts: [] }; } })();
+function allPrompts() { return [...data.open.map((x) => ({ ...x, key: x.id })), ...data.probes.flatMap((x) => [0, 1].map((variant) => ({ key: `${x.target}-${variant}`, prompt: variant ? x.alternate : x.prompt, title: `${names[x.target] ?? x.target} · 練習${variant + 1}`, targets: [x.target] })))]; }
+function selected() { return allPrompts().find((x) => x.key === $('diagnostic-prompt').value); }
+function renderPrompt() { const p = selected(); if (!p) return; $('diagnostic-question').textContent = p.prompt; $('diagnostic-focus').textContent = p.targets.length === 1 ? `確認する文法：${names[p.targets[0]]}` : '自由に書いてください。指定文法を使わなくても減点しません。'; $('diagnostic-answer').value = ''; $('diagnostic-count').textContent = '0語'; }
+function renderMap() {
+  const map = $('diagnostic-map'); map.replaceChildren();
+  for (const id of data.probes.map((x) => x.target)) {
+    const item = state.records[id]; const line = document.createElement('p');
+    line.textContent = `${names[id]}：${targetState(item)} `;
+    const link = document.createElement('button'); link.type = 'button'; link.className = 'quiet-button'; link.textContent = '文法を確認';
+    link.addEventListener('click', () => { document.querySelector('[data-view="grammar"]').click(); location.hash = id; });
+    line.append(link); map.append(line);
+  }
+}
+function renderResult(diagnosis) {
+  const result = $('diagnostic-result'); result.replaceChildren();
+  const add = (text) => { const p = document.createElement('p'); p.textContent = text; result.append(p); };
+  add(diagnosis.overview);
+  for (const item of diagnosis.evidence) add(`${names[item.id]}：${labels[item.status]}${item.quote ? `「${item.quote}」` : ''}。${item.note}`);
+  add(`次に伸ばす文法：${diagnosis.grammarUpgrade}`);
+  add(`語彙・表現：${diagnosis.vocabularyUpgrade}`);
+  add(`次の一歩：${diagnosis.nextStep}`);
+  $('diagnostic-next').hidden = !nextTarget(data.probes.map((x) => x.target), state.records);
+  renderMap();
+}
+try {
+  const [a, b] = await Promise.all([fetch('./data/diagnostic.json'), fetch('./data/grammar.json')]);
+  if (!a.ok || !b.ok) throw new Error();
+  data = await a.json(); const catalog = await b.json();
+  names = Object.fromEntries(catalog.lessons.map((x) => [x.id, x.title]));
+  for (const p of allPrompts()) { const option = document.createElement('option'); option.value = p.key; option.textContent = p.title; $('diagnostic-prompt').append(option); }
+  renderPrompt(); renderMap();
+  $('diagnostic-next').hidden = !nextTarget(data.probes.map((x) => x.target), state.records);
+} catch { $('diagnostic-result').textContent = '診断教材を読み込めませんでした。'; }
+$('diagnostic-prompt').addEventListener('change', renderPrompt);
+$('diagnostic-answer').addEventListener('input', () => { const value = $('diagnostic-answer').value.trim(); $('diagnostic-count').textContent = `${value ? value.split(/\s+/).length : 0}語`; });
+$('diagnostic-next').addEventListener('click', () => {
+  const id = nextTarget(data.probes.map((x) => x.target), state.records); if (!id) return;
+  const last = state.records[id]?.lastPrompt;
+  $('diagnostic-prompt').value = `${id}-${last === `${id}-0` ? 1 : 0}`;
+  renderPrompt(); $('diagnostic-answer').focus();
+});
+$('diagnostic-form').addEventListener('submit', async (event) => {
+  event.preventDefault(); const p = selected(); const english = $('diagnostic-answer').value.trim(); if (!p) return;
+  const count = english.split(/\s+/).length;
+  if (count < (p.targets.length > 1 ? 30 : 8)) { $('diagnostic-result').textContent = p.targets.length > 1 ? '最初の診断は30語以上で書いてください。' : '練習のお題は8語以上で書いてください。'; return; }
+  if (!['127.0.0.1', 'localhost'].includes(location.hostname)) { $('diagnostic-result').textContent = '診断はダウンロードしたローカル版で使えます。'; return; }
+  $('diagnostic-submit').disabled = true; $('diagnostic-result').textContent = '文法を診断中です…';
+  try {
+    const response = await fetch('/api/diagnose', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: p.prompt, english, targets: p.targets }) });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error === 'key_not_configured' ? '設定画面でAPIキーを登録してください。' : result.error === 'invalid_key' ? 'APIキーの認証に失敗しました。' : '診断に失敗しました。接続やAPIの利用状況を確認してください。');
+    const updated = applyEvidence(state.records, result.diagnosis.evidence);
+    for (const item of result.diagnosis.evidence) {
+      if (item.status === 'unobserved') continue;
+      const old = state.records[item.id];
+      if (old?.lastPrompt === p.key && old.status === 'correct' && item.status === 'correct') updated[item.id].streak = old.streak ?? 1;
+      updated[item.id].lastPrompt = p.key;
+    }
+    state = { records: updated, attempts: [{ date: new Date().toISOString(), promptId: p.key, prompt: p.prompt, english, diagnosis: result.diagnosis }, ...state.attempts].slice(0, 100) };
+    try { localStorage.setItem(diagnosticKey, JSON.stringify(state)); } catch { $('diagnostic-result').textContent = '記録を保存できませんでした。'; }
+    renderResult(result.diagnosis);
+  } catch (error) { $('diagnostic-result').textContent = error.message; }
+  finally { $('diagnostic-submit').disabled = false; }
+});
+$('diagnostic-export').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'grammar-atelier-diagnostic.json'; link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});

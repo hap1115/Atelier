@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const views = ['grammar', 'writing', 'essay', 'history', 'settings'];
+const views = ['diagnostic', 'grammar', 'writing', 'essay', 'history', 'settings'];
 const historyKey = 'grammar-atelier-writing-v1';
 let prompts = [];
 let history = readHistory();

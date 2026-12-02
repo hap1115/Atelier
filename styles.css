@@ -34,3 +34,8 @@
 #essay-count{font-size:13px;color:#647b86;margin:5px 0 0}
 #essay-feedback,#history-list{overflow-wrap:anywhere}
 #essay-feedback p{border-bottom:1px solid #e7ecee;padding-bottom:10px}
+#diagnostic-count{font-size:13px;color:#647b86;margin:5px 0 0}
+#diagnostic-result{overflow-wrap:anywhere}
+#diagnostic-result p{border-bottom:1px solid #e7ecee;padding-bottom:10px}
+.diagnostic-map{margin:22px 0;padding-top:10px;border-top:1px solid #e7ecee}
+.diagnostic-map p{margin:4px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #edf1f2;font-size:14px}
