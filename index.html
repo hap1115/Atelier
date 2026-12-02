@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101f31">
-  <meta name="description" content="文法150項目を探し、例文で確認し、穴埋め英作文で練習する学習アプリ。">
+  <meta name="description" content="文法150項目、復習、英作文とC1向け長文ライティングのローカル学習アプリ。">
   <title>Grammar Atelier | 英文法を使える力に</title>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
@@ -15,10 +15,10 @@
   <div class="shell">
     <header class="topbar">
       <div class="brand"><span class="brandmark" aria-hidden="true">G<span>.</span></span><div><strong>Grammar Atelier</strong><small>文法から、書ける英語へ。</small></div></div>
-      <span class="stage">PHASE 02 <span>英作文と添削</span></span>
+      <span class="stage">PHASE 04 <span>復習と応用英作文</span></span>
     </header>
     <main id="main">
-      <nav class="phase-nav" aria-label="学習画面"><button type="button" data-view="grammar" aria-current="page">文法</button><button type="button" data-view="writing">英作文</button><button type="button" data-view="history">学習履歴</button><button type="button" data-view="settings">設定</button></nav>
+      <nav class="phase-nav" aria-label="学習画面"><button type="button" data-view="grammar" aria-current="page">文法・復習</button><button type="button" data-view="writing">短文英作文</button><button type="button" data-view="essay">応用英作文</button><button type="button" data-view="history">学習履歴</button><button type="button" data-view="settings">設定</button></nav>
       <div id="grammar-view">
       <section class="hero" aria-labelledby="hero-title">
         <div><p class="eyebrow">GRAMMAR / WRITING</p><h1 id="hero-title">理解した文法を、<br><em>自分の英文に。</em></h1><p class="lead">文法を見つける、例文で確かめる、書いて試す。まずは150項目を一つずつ、自分の言葉にしていきましょう。</p></div>
@@ -45,13 +45,14 @@
           <div class="lesson-footer"><button id="prev" class="outline-button" type="button">前の項目</button><button id="next" class="outline-button" type="button">次の項目</button></div>
         </section>
       </section>
-      <section class="progress-panel"><div><p class="eyebrow">YOUR PROGRESS</p><h2>練習の記録</h2><p>正解した項目はこのブラウザ内に保存します。端末を変えると引き継がれません。</p></div><div class="progress-figure"><strong id="progress-count">0 / 150</strong><div class="track"><div id="progress-bar"></div></div><small>一度以上正解した項目</small></div></section>
+      <section class="progress-panel"><div><p class="eyebrow">YOUR PROGRESS</p><h2>練習と復習</h2><p>正誤と復習時期をこのブラウザ内に保存します。端末を変えると引き継がれません。</p><p id="review-status"></p><button type="button" id="review-next" class="outline-button">次に練習する項目へ</button></div><div class="progress-figure"><strong id="progress-count">0 / 150</strong><div class="track"><div id="progress-bar"></div></div><small>一度以上正解した項目</small></div></section>
       </div>
       <section id="writing-view" class="phase-page" hidden><p class="eyebrow">WRITE / REVIEW</p><h1>英語で書いてみる</h1><p class="lead-dark">日本語のお題を英語にしてください。意味が通る別の表現もAIが確認します。</p><div class="writing-layout"><div class="writing-card"><label for="writing-prompt">お題を選ぶ</label><select id="writing-prompt"></select><p id="writing-focus" class="writing-focus"></p><blockquote id="writing-japanese"></blockquote><form id="writing-form"><label for="writing-answer">あなたの英文</label><textarea id="writing-answer" rows="5" maxlength="1200" placeholder="ここに英文を入力" required></textarea><button type="submit" class="primary-button" id="grade-button">AIに添削してもらう</button><button type="button" class="quiet-button" id="show-sample">例文を見る</button></form><p id="sample-answer" hidden></p></div><div class="writing-card"><p class="micro-label">FEEDBACK</p><div id="writing-feedback" role="status" aria-live="polite">英文を入力して添削を押してください。APIキーは設定画面から登録できます。</div></div></div></section>
+      <section id="essay-view" class="phase-page" hidden><p class="eyebrow">ADVANCED WRITING</p><h1>考えを英語で組み立てる</h1><p class="lead-dark">C1を目標に、主張・根拠・反論を意識して100〜250語を目安に書きます。添削は練習用の評価で、試験スコアの予測ではありません。</p><div class="writing-layout"><div class="writing-card"><label for="essay-prompt">テーマを選ぶ</label><select id="essay-prompt"></select><blockquote id="essay-question"></blockquote><p id="essay-points" class="writing-focus"></p><form id="essay-form"><label for="essay-answer">あなたの英文</label><textarea id="essay-answer" rows="12" maxlength="4000" placeholder="立場、理由、具体例、結論を書いてください" required></textarea><p id="essay-count" aria-live="polite">0語</p><button type="submit" class="primary-button" id="essay-submit">観点別に添削</button></form></div><div class="writing-card"><p class="micro-label">ADVANCED FEEDBACK</p><div id="essay-feedback" role="status" aria-live="polite">30語以上で添削できます。APIキーは設定画面から登録できます。</div></div></div></section>
       <section id="history-view" class="phase-page" hidden><p class="eyebrow">YOUR WORK</p><h1>学習履歴</h1><p class="lead-dark">このブラウザに保存した英作文と添削結果です。</p><button type="button" id="export-history" class="outline-button">履歴をJSONで保存</button><div id="history-list" class="history-list"></div></section>
       <section id="settings-view" class="phase-page" hidden><p class="eyebrow">LOCAL SETTINGS</p><h1>設定</h1><div class="writing-card settings-card"><h2>OpenAI APIキー</h2><p id="key-status">接続を確認しています…</p><p>ローカル起動時だけ登録できます。キーは自分のPC内の <code>.local/settings.json</code> に保存され、GitHubには送られません。添削時はOpenAI APIに英文を送信し、APIの利用料金が発生します。</p><form id="key-form"><label for="api-key">APIキーを登録・変更</label><input id="api-key" type="password" placeholder="sk-..." autocomplete="off" spellcheck="false"><button class="primary-button" type="submit">保存</button><button type="button" id="delete-key" class="outline-button">登録したキーを削除</button></form><p id="key-message" role="status"></p></div><div class="writing-card settings-card"><h2>GitHubの更新を確認</h2><p>現在のアプリ: <strong id="local-version">読み込み中</strong> / GitHubの最新版: <strong id="remote-version">未確認</strong></p><button type="button" class="outline-button" id="check-update">更新を確認</button><p id="update-message" role="status"></p><a href="https://github.com/hap1115/Atelier/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer">GitHubから最新版をダウンロード</a></div></section>
     </main>
-    <footer>Grammar Atelier · Phase 2 <span>ローカルで学習し、GitHubで更新を確認できます。</span></footer>
+    <footer>Grammar Atelier · Phase 4 <span>ローカルで学習し、GitHubで更新を確認できます。</span></footer>
   </div>
 </body>
 </html>

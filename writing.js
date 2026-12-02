@@ -1,9 +1,10 @@
 const $ = (id) => document.getElementById(id);
-const views = ['grammar', 'writing', 'history', 'settings'];
+const views = ['grammar', 'writing', 'essay', 'history', 'settings'];
 const historyKey = 'grammar-atelier-writing-v1';
 let prompts = [];
 let history = readHistory();
 let localServer = false;
+let essays = [];
 function readHistory() { try { const value = JSON.parse(localStorage.getItem(historyKey)); return Array.isArray(value) ? value : []; } catch { return []; } }
 function switchView(name) {
   if (!views.includes(name)) return;
@@ -31,6 +32,37 @@ function showPrompt() {
   $('writing-feedback').textContent = '英文を入力して添削を押してください。';
 }
 $('writing-prompt').addEventListener('change', showPrompt);
+try {
+  const response = await fetch('./data/essay.json'); if (!response.ok) throw new Error();
+  essays = await response.json();
+  for (const item of essays) { const option = document.createElement('option'); option.value = item.id; option.textContent = item.title; $('essay-prompt').append(option); }
+  showEssay();
+} catch { $('essay-feedback').textContent = '応用英作文のお題を読み込めませんでした。'; }
+function currentEssay() { return essays.find((item) => item.id === $('essay-prompt').value); }
+function showEssay() { const item = currentEssay(); if (!item) return; $('essay-question').textContent = item.question; $('essay-points').textContent = `意識する点：${item.points.join('・')}`; $('essay-answer').value = ''; $('essay-count').textContent = '0語'; $('essay-feedback').textContent = '30語以上で添削できます。'; }
+$('essay-prompt').addEventListener('change', showEssay);
+$('essay-answer').addEventListener('input', () => { const value = $('essay-answer').value.trim(); $('essay-count').textContent = `${value ? value.split(/\s+/).length : 0}語`; });
+$('essay-form').addEventListener('submit', async (event) => {
+  event.preventDefault(); const item = currentEssay(); const english = $('essay-answer').value.trim(); if (!item) return;
+  if (english.split(/\s+/).length < 30) { $('essay-feedback').textContent = '30語以上で入力してください。'; return; }
+  if (!localServer) { $('essay-feedback').textContent = 'AI添削はダウンロードしたローカル版で使えます。'; return; }
+  $('essay-submit').disabled = true; $('essay-feedback').textContent = '添削中です…';
+  try {
+    const response = await fetch('/api/grade', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'essay', japanese: item.question, focus: item.points.join('・'), english }) });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error === 'key_not_configured' ? '設定画面でAPIキーを登録してください。' : result.error === 'invalid_key' ? 'APIキーが認証されませんでした。' : '添削できませんでした。入力とAPIの接続を確認してください。');
+    renderEssayFeedback($('essay-feedback'), result.feedback);
+    history.unshift({ id: crypto.randomUUID(), date: new Date().toISOString(), mode: 'essay', promptId: item.id, japanese: item.question, english, feedback: result.feedback });
+    history = history.slice(0, 200);
+    try { localStorage.setItem(historyKey, JSON.stringify(history)); } catch { $('essay-feedback').append(document.createTextNode(' 履歴を保存できませんでした。')); }
+  } catch (error) { $('essay-feedback').textContent = error.message; }
+  finally { $('essay-submit').disabled = false; }
+});
+function renderEssayFeedback(container, value) {
+  container.replaceChildren();
+  const lines = [`課題への回答：${value.task}/4`, `構成：${value.structure}/4`, `表現・正確さ：${value.language}/4`, `論証の精度：${value.precision}/4`, `良かった点：${value.strengths.join(' / ')}`, `優先して直す点：${value.priorities.join(' / ')}`, `改善例：${value.revisedExample}`, `次の一歩：${value.nextStep}`];
+  for (const line of lines) { const p = document.createElement('p'); p.textContent = line; container.append(p); }
+}
 $('show-sample').addEventListener('click', () => { $('sample-answer').textContent = `例文：${selectedPrompt().sample}（別の正しい表現もあります）`; $('sample-answer').hidden = false; });
 $('writing-form').addEventListener('submit', async (event) => {
   event.preventDefault(); const prompt = selectedPrompt(); const english = $('writing-answer').value.trim();
@@ -67,6 +99,7 @@ function renderHistory() {
     const card = document.createElement('article'); card.className = 'history-card';
     const heading = document.createElement('h2'); heading.textContent = `${new Date(item.date).toLocaleString('ja-JP')} · ${item.promptId}`;
     const answer = document.createElement('p'); answer.textContent = `${item.japanese} → ${item.english}`;
+    if (item.mode === 'essay') { card.append(heading, answer); const feedback = document.createElement('div'); renderEssayFeedback(feedback, item.feedback); card.append(feedback); list.append(card); continue; }
     const details = document.createElement('p');
     const labels = { correct: '正確', minor_errors: '小さな修正あり', needs_revision: '修正が必要' };
     details.textContent = `意味：${item.feedback.meaning ? '伝わっています' : '確認が必要です'} / 文法：${labels[item.feedback.accuracy] ?? '確認中'}`;

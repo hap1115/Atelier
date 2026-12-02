@@ -1,9 +1,13 @@
-const elements = Object.fromEntries(['search', 'categories', 'lesson-list', 'empty', 'result-count', 'hero-count', 'lesson-index', 'lesson-category', 'lesson-title', 'explanation', 'example-text', 'copy-example', 'practice-form', 'prompt', 'answer-fields', 'feedback', 'practice-status', 'prev', 'next', 'reveal', 'progress-count', 'progress-bar'].map((id) => [id, document.getElementById(id)]));
+import { masteryKey, recordAttempt, reviewQueue, summary } from './mastery.js';
+const elements = Object.fromEntries(['search', 'categories', 'lesson-list', 'empty', 'result-count', 'hero-count', 'lesson-index', 'lesson-category', 'lesson-title', 'explanation', 'example-text', 'copy-example', 'practice-form', 'prompt', 'answer-fields', 'feedback', 'practice-status', 'prev', 'next', 'reveal', 'progress-count', 'progress-bar', 'review-status', 'review-next'].map((id) => [id, document.getElementById(id)]));
 const storageKey = 'grammar-atelier-phase1-v1';
 let data;
 let selectedCategory = 'すべて';
 let selectedId;
 let progress = readProgress();
+let mastery = (() => { try { const value = JSON.parse(localStorage.getItem(masteryKey)); return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; } catch { return {}; } })();
+function saveMastery() { try { localStorage.setItem(masteryKey, JSON.stringify(mastery)); } catch { /* 学習は続行できます */ } }
+function renderReview() { const s = summary(data.lessons, mastery); elements['review-status'].textContent = `練習済み ${s.practiced} / ${data.lessons.length} · 復習待ち ${s.due} · 3回連続正解 ${s.stable}`; }
 
 function readProgress() {
   try { const value = JSON.parse(localStorage.getItem(storageKey)); return value && typeof value === 'object' && !Array.isArray(value) ? value : {}; }
@@ -82,7 +86,9 @@ elements['practice-form'].addEventListener('submit', (event) => {
   const lesson = data.lessons.find((item) => item.id === selectedId);
   const inputs = [...elements['answer-fields'].querySelectorAll('input')];
   if (inputs.some((input) => !input.value.trim())) { showFeedback('空欄を入力してから確認してください。'); inputs.find((input) => !input.value.trim())?.focus(); return; }
-  if (inputs.every((input, index) => normalize(input.value) === normalize(lesson.answers[index]))) {
+  const correct = inputs.every((input, index) => normalize(input.value) === normalize(lesson.answers[index]));
+  mastery[selectedId] = recordAttempt(mastery[selectedId], correct); saveMastery(); renderReview();
+  if (correct) {
     progress[selectedId] = true; saveProgress(); updateProgress(); renderList();
     elements['practice-status'].textContent = '正解済み'; showFeedback(`正解です。${lesson.example}`, true);
   } else { showFeedback('もう一度考えてみましょう。意味が通る別の表現でも、この段階の自動判定では不正解になる場合があります。'); }
@@ -93,6 +99,7 @@ elements.reveal.addEventListener('click', () => {
 });
 elements.prev.addEventListener('click', () => selectLesson(data.lessons[data.lessons.findIndex((item) => item.id === selectedId) - 1].id));
 elements.next.addEventListener('click', () => selectLesson(data.lessons[data.lessons.findIndex((item) => item.id === selectedId) + 1].id));
+elements['review-next'].addEventListener('click', () => { const next = reviewQueue(data.lessons, mastery)[0]; if (next) { selectedCategory = 'すべて'; elements.search.value = ''; renderCategories(); selectLesson(next.id); document.querySelector('[data-view="grammar"]').click(); document.querySelector('.lesson').scrollIntoView({ behavior: 'smooth' }); } });
 elements.search.addEventListener('input', renderList);
 elements['copy-example'].addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(elements['example-text'].textContent); elements['copy-example'].textContent = 'コピーしました'; setTimeout(() => { elements['copy-example'].textContent = '例文をコピー'; }, 1700); }
@@ -105,7 +112,7 @@ try {
   if (!response.ok) throw new Error('catalog unavailable');
   data = await response.json();
   elements['hero-count'].textContent = data.lessons.length;
-  renderCategories(); updateProgress();
+  renderCategories(); updateProgress(); renderReview();
   selectLesson(data.lessons.find((item) => item.id === location.hash.slice(1))?.id ?? data.lessons[0].id);
 } catch {
   elements['lesson-title'].textContent = '教材を読み込めませんでした';

@@ -29,3 +29,8 @@
 .history-card h2{font-size:15px;margin:0;color:#276d80}
 .history-card p{margin:6px 0}
 @media(max-width:720px){.phase-nav{gap:5px}.phase-nav button{padding:6px 11px;font-size:13px}.phase-page{padding:30px 0}.writing-layout{grid-template-columns:1fr}.writing-card{padding:23px 20px}}
+#review-status{font-weight:700;color:#276d80!important;margin:13px 0!important}
+#review-next{margin-top:5px}
+#essay-count{font-size:13px;color:#647b86;margin:5px 0 0}
+#essay-feedback,#history-list{overflow-wrap:anywhere}
+#essay-feedback p{border-bottom:1px solid #e7ecee;padding-bottom:10px}
