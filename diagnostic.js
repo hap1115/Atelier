@@ -21,13 +21,44 @@ function renderResult(diagnosis) {
   const result = $('diagnostic-result'); result.replaceChildren();
   const add = (text) => { const p = document.createElement('p'); p.textContent = text; result.append(p); };
   add(diagnosis.overview);
-  for (const item of diagnosis.evidence) add(`${names[item.id]}：${labels[item.status]}${item.quote ? `「${item.quote}」` : ''}。${item.note}`);
+  for (const item of diagnosis.evidence) {
+    const p = document.createElement('p'); p.textContent = `${names[item.id]}：${labels[item.status]}${item.quote ? `「${item.quote}」` : ''}。${item.note} `;
+    const label = document.createElement('label'); label.textContent = '判定を修正 '; label.className = 'diagnostic-override';
+    const select = document.createElement('select'); select.setAttribute('aria-label', `${names[item.id]}の判定を修正`);
+    for (const [value, caption] of Object.entries(labels)) {
+      if (!item.quote && value !== 'unobserved') continue;
+      const option = document.createElement('option'); option.value = value; option.textContent = caption; option.selected = value === item.status; select.append(option);
+    }
+    select.addEventListener('change', () => {
+      item.status = select.value; item.reviewed = true;
+      item.note = '学習者が判定を修正しました。';
+      if (item.status === 'unobserved') item.quote = '';
+      state.records = rebuildRecords(state.attempts);
+      try { localStorage.setItem(diagnosticKey, JSON.stringify(state)); } catch { /* 表示は継続 */ }
+      renderResult(diagnosis);
+    });
+    label.append(select); p.append(label); result.append(p);
+  }
   add(`次に伸ばす文法：${diagnosis.grammarUpgrade}`);
   add(`語彙・表現：${diagnosis.vocabularyUpgrade}`);
   add(`一段上げた表現例：${diagnosis.upgradedExample}`);
   add(`次の一歩：${diagnosis.nextStep}`);
   $('diagnostic-next').hidden = !nextTarget(data.probes.map((x) => x.target), state.records);
   renderMap();
+}
+function rebuildRecords(attempts) {
+  let records = {};
+  for (const attempt of [...attempts].reverse()) {
+    const updated = applyEvidence(records, attempt.diagnosis.evidence, Date.parse(attempt.date));
+    for (const item of attempt.diagnosis.evidence) {
+      if (item.status === 'unobserved') continue;
+      const old = records[item.id];
+      if (old?.lastPrompt === attempt.promptId && old.status === 'correct' && item.status === 'correct') updated[item.id].streak = old.streak ?? 1;
+      updated[item.id].lastPrompt = attempt.promptId;
+    }
+    records = updated;
+  }
+  return records;
 }
 try {
   const [a, b] = await Promise.all([fetch('./data/diagnostic.json'), fetch('./data/grammar.json')]);
@@ -37,6 +68,7 @@ try {
   for (const p of allPrompts()) { const option = document.createElement('option'); option.value = p.key; option.textContent = p.title; $('diagnostic-prompt').append(option); }
   renderPrompt(); renderMap();
   $('diagnostic-next').hidden = !nextTarget(data.probes.map((x) => x.target), state.records);
+  if (state.attempts.length) renderResult(state.attempts[0].diagnosis);
 } catch { $('diagnostic-result').textContent = '診断教材を読み込めませんでした。'; }
 $('diagnostic-prompt').addEventListener('change', renderPrompt);
 $('diagnostic-answer').addEventListener('input', () => { const value = $('diagnostic-answer').value.trim(); $('diagnostic-count').textContent = `${value ? value.split(/\s+/).length : 0}語`; });
@@ -56,14 +88,8 @@ $('diagnostic-form').addEventListener('submit', async (event) => {
     const response = await fetch('/api/diagnose', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: p.prompt, english, targets: p.targets }) });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error === 'key_not_configured' ? '設定画面でAPIキーを登録してください。' : result.error === 'invalid_key' ? 'APIキーの認証に失敗しました。' : '診断に失敗しました。接続やAPIの利用状況を確認してください。');
-    const updated = applyEvidence(state.records, result.diagnosis.evidence);
-    for (const item of result.diagnosis.evidence) {
-      if (item.status === 'unobserved') continue;
-      const old = state.records[item.id];
-      if (old?.lastPrompt === p.key && old.status === 'correct' && item.status === 'correct') updated[item.id].streak = old.streak ?? 1;
-      updated[item.id].lastPrompt = p.key;
-    }
-    state = { records: updated, attempts: [{ date: new Date().toISOString(), promptId: p.key, prompt: p.prompt, english, diagnosis: result.diagnosis }, ...state.attempts].slice(0, 100) };
+    state.attempts = [{ date: new Date().toISOString(), promptId: p.key, prompt: p.prompt, english, diagnosis: result.diagnosis }, ...state.attempts].slice(0, 100);
+    state.records = rebuildRecords(state.attempts);
     try { localStorage.setItem(diagnosticKey, JSON.stringify(state)); } catch { $('diagnostic-result').textContent = '記録を保存できませんでした。'; }
     renderResult(result.diagnosis);
   } catch (error) { $('diagnostic-result').textContent = error.message; }

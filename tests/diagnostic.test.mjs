@@ -31,3 +31,10 @@ test('diagnosis rejects unsupported quotations and accepts actual evidence', asy
   feedback.evidence[0].quote = 'not present in the writing';
   await assert.rejects(handleDiagnostic(body, 'sk-test123456789', fetcher), /invalid_output/);
 });
+test('present progressive is not a failed attempt at present perfect continuity', async () => {
+  const body = { prompt: '昔と今の学び方を説明してください。', english: 'I used to study with books. However, now I am using an app to study English.', targets: ['g052'] };
+  const feedback = { overview: '学習方法が変わりました。', evidence: [{ id: 'g052', status: 'issue', quote: 'I am using an app', note: '現在完了ではありません。' }], grammarUpgrade: '現在完了進行形', vocabularyUpgrade: '語彙', upgradedExample: 'I am now using an app.', nextStep: '続ける' };
+  const result = await handleDiagnostic(body, 'sk-test123456789', async () => ({ ok: true, json: async () => ({ output: [{ content: [{ type: 'output_text', text: JSON.stringify(feedback) }] }] }) }));
+  assert.equal(result.evidence[0].status, 'unobserved');
+  assert.equal(result.evidence[0].quote, '');
+});
