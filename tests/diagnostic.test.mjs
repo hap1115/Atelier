@@ -28,6 +28,8 @@ test('diagnosis rejects unsupported quotations and accepts actual evidence', asy
   const fetcher = async (_url, options) => { sent = JSON.parse(options.body); return { ok: true, json: async () => ({ output: [{ content: [{ type: 'output_text', text: JSON.stringify(feedback) }] }] }) }; };
   assert.deepEqual(await handleDiagnostic(body, 'sk-test123456789', fetcher), feedback);
   assert.equal(sent.store, false);
+  assert.match(sent.input, /判定上の注意/);
+  assert.match(sent.input, /現在進行形/);
   feedback.evidence[0].quote = 'not present in the writing';
   await assert.rejects(handleDiagnostic(body, 'sk-test123456789', fetcher), /invalid_output/);
 });
@@ -37,4 +39,14 @@ test('present progressive is not a failed attempt at present perfect continuity'
   const result = await handleDiagnostic(body, 'sk-test123456789', async () => ({ ok: true, json: async () => ({ output: [{ content: [{ type: 'output_text', text: JSON.stringify(feedback) }] }] }) }));
   assert.equal(result.evidence[0].status, 'unobserved');
   assert.equal(result.evidence[0].quote, '');
+});
+test('independent grammar guidance covers registered lessons and avoids absolute tense assumptions', () => {
+  const guide = JSON.parse(readFileSync(new URL('../data/diagnostic-guidance.json', import.meta.url)));
+  const catalog = JSON.parse(readFileSync(new URL('../data/grammar.json', import.meta.url)));
+  const ids = new Set(catalog.lessons.map((x) => x.id));
+  assert.ok(Object.keys(guide.targets).length >= 30);
+  assert.ok(Object.keys(guide.targets).every((id) => ids.has(id)));
+  assert.match(guide.targets.g052, /失敗ではない/);
+  assert.match(guide.targets.g113, /必須にしない/);
+  assert.match(catalog.lessons.find((x) => x.id === 'g048').explanation, /現在への影響/);
 });

@@ -303,7 +303,7 @@
       "id": "g027",
       "category": "名詞・冠詞・数量",
       "title": "数量のsome",
-      "explanation": "肯定文で不特定の数量を表すことができます。",
+      "explanation": "someは限定された数量を示せます。一般論では無冠詞になる場合もあり、someが常に必要なわけではありません。",
       "example": "We found some evidence.",
       "prompt": "We found ___ evidence.",
       "answers": [
@@ -314,7 +314,7 @@
       "id": "g028",
       "category": "名詞・冠詞・数量",
       "title": "数量のany",
-      "explanation": "否定文で「少しも」を表すことがあります。",
+      "explanation": "anyは否定・疑問でよく使い、肯定文では「どれでも」という意味にもなります。",
       "example": "We did not find any errors.",
       "prompt": "We did not find ___ errors.",
       "answers": [
@@ -325,7 +325,7 @@
       "id": "g029",
       "category": "名詞・冠詞・数量",
       "title": "所有格の名詞",
-      "explanation": "人の所有関係は名詞にアポストロフィとsを付けられます。",
+      "explanation": "人や組織などの所有関係は名詞にアポストロフィとsを付けて表せます。",
       "example": "This is Maya's idea.",
       "prompt": "This is ___ idea.",
       "answers": [
@@ -534,7 +534,7 @@
       "id": "g048",
       "category": "時制・相",
       "title": "過去形",
-      "explanation": "過去の完結した出来事は過去形を使います。",
+      "explanation": "明示された過去の出来事を述べるときは過去形を使います。現在への影響があっても過去形が使えないわけではありません。",
       "example": "I visited Kyoto last year.",
       "prompt": "I ___ Kyoto last year.",
       "answers": [
@@ -578,7 +578,7 @@
       "id": "g052",
       "category": "時制・相",
       "title": "現在完了の継続",
-      "explanation": "過去から現在まで続く状態を表します。",
+      "explanation": "過去に始まり今も続く状態には現在完了を使えます。今している行為を表す現在進行形が常に誤りになるわけではありません。",
       "example": "She has lived here for years.",
       "prompt": "She ___ here for years.",
       "answers": [
@@ -589,7 +589,7 @@
       "id": "g053",
       "category": "時制・相",
       "title": "現在完了の完了",
-      "explanation": "現在に関係する完了を表します。",
+      "explanation": "現在とのつながりを示して過去の出来事やその結果を述べられます。文脈により過去形も自然です。",
       "example": "They have finished the task.",
       "prompt": "They ___ the task.",
       "answers": [
@@ -600,7 +600,7 @@
       "id": "g054",
       "category": "時制・相",
       "title": "現在完了進行形",
-      "explanation": "過去から続いている行為を強調します。",
+      "explanation": "過去に始まって今も続く行為を強調できます。文脈に応じて現在完了の単純形なども可能です。",
       "example": "I have been studying all morning.",
       "prompt": "I ___ all morning.",
       "answers": [
@@ -622,7 +622,7 @@
       "id": "g056",
       "category": "時制・相",
       "title": "未来のwill",
-      "explanation": "その場での判断や予測にwillを使えます。",
+      "explanation": "その場での判断や予測などにwillを使えます。予定を述べる場合にも文脈によって使えます。",
       "example": "I will call you tonight.",
       "prompt": "I ___ you tonight.",
       "answers": [
@@ -633,7 +633,7 @@
       "id": "g057",
       "category": "時制・相",
       "title": "be going to",
-      "explanation": "前から決めた予定や根拠のある予測に使います。",
+      "explanation": "前からの意図や現在の根拠に基づく予測に使えます。willとの選択は話者が何を強調するかにもよります。",
       "example": "I am going to study tonight.",
       "prompt": "I ___ tonight.",
       "answers": [
@@ -644,7 +644,7 @@
       "id": "g058",
       "category": "時制・相",
       "title": "現在進行形の予定",
-      "explanation": "手配した近い将来の予定に現在進行形を使えます。",
+      "explanation": "手配済みの予定を現在進行形で表せます。ほかの未来表現も文脈によって自然です。",
       "example": "I am meeting her tomorrow.",
       "prompt": "I ___ her tomorrow.",
       "answers": [
@@ -1249,7 +1249,7 @@
       "id": "g113",
       "category": "関係詞・比較",
       "title": "比較級than",
-      "explanation": "二つのものを比べるとき比較級とthanを使います。",
+      "explanation": "比較対象を明示するときは比較級とthanを使えます。比較対象が明らかな場合、thanを省くこともあります。",
       "example": "This task is harder than that one.",
       "prompt": "This task is harder ___ that one.",
       "answers": [
@@ -1560,7 +1560,7 @@
       "id": "g141",
       "category": "論理接続・高度構文",
       "title": "逆接のhowever",
-      "explanation": "howeverは前文と対照的な内容を導きます。",
+      "explanation": "howeverは前の内容と対照的な内容を導きます。逆接の意味とコンマなどの句読点は分けて確認します。",
       "example": "It was difficult. However, we succeeded.",
       "prompt": "It was difficult. ___, we succeeded.",
       "answers": [
