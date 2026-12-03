@@ -1,4 +1,4 @@
-import { diagnosticKey, applyEvidence, nextTarget, targetState } from './diagnostic-state.js';
+import { diagnosticKey, applyEvidence, nextTarget, targetState, reviewStats } from './diagnostic-state.js';
 const $ = (id) => document.getElementById(id);
 const labels = { correct: '正しく使えた', issue: '使い方を確認', unobserved: '今回は未確認' };
 let data;
@@ -23,6 +23,8 @@ function renderUsage() {
     return sum;
   }, { calls: 0, input: 0, output: 0 });
   $('diagnostic-usage').textContent = totals.calls ? `記録済みの診断 ${totals.calls} 回：入力 ${totals.input.toLocaleString()} / 出力 ${totals.output.toLocaleString()} トークン。料金はご自身のAPI利用明細で確認してください。` : '診断後にAPI使用量を表示します。';
+  const review = reviewStats(state.attempts);
+  $('diagnostic-review').textContent = `判定の確認：${review.reviewed} / ${review.total} 件、修正 ${review.corrected} 件。未確認の判定は精度の計算に含めません。`;
 }
 function renderResult(diagnosis) {
   const result = $('diagnostic-result'); result.replaceChildren();
@@ -37,6 +39,7 @@ function renderResult(diagnosis) {
       const option = document.createElement('option'); option.value = value; option.textContent = caption; option.selected = value === item.status; select.append(option);
     }
     select.addEventListener('change', () => {
+      if (!item.originalStatus) item.originalStatus = item.status;
       item.status = select.value; item.reviewed = true;
       item.note = '学習者が判定を修正しました。';
       if (item.status === 'unobserved') item.quote = '';
@@ -45,10 +48,15 @@ function renderResult(diagnosis) {
       renderResult(diagnosis);
     });
     label.append(select); p.append(label); result.append(p);
+    if (!item.reviewed) {
+      const confirm = document.createElement('button'); confirm.type = 'button'; confirm.className = 'quiet-button'; confirm.textContent = 'この判定は妥当';
+      confirm.addEventListener('click', () => { item.reviewed = true; try { localStorage.setItem(diagnosticKey, JSON.stringify(state)); } catch { /* 表示は継続 */ } renderResult(diagnosis); });
+      p.append(confirm);
+    } else { p.append(' 確認済み'); }
   }
   const priority = diagnosis.evidence.find((item) => item.status === 'issue');
   if (priority) add(`優先する練習：${names[priority.id]}（実際の英文から確認された項目）`);
-  if (diagnosis.evidence.some((item) => item.reviewed)) add('判定を修正したため、以下のAI提案には修正前の内容が残る場合があります。');
+  if (diagnosis.evidence.some((item) => item.originalStatus && item.originalStatus !== item.status)) add('判定を修正したため、以下のAI提案には修正前の内容が残る場合があります。');
   add(`AIの文法改善案：${diagnosis.grammarUpgrade}`);
   add(`語彙・表現：${diagnosis.vocabularyUpgrade}`);
   add(`一段上げた表現例：${diagnosis.upgradedExample}`);

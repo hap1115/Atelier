@@ -1,4 +1,9 @@
 export const diagnosticKey = 'grammar-atelier-diagnostic-v1';
+export function reviewStats(attempts) {
+  const evidence = attempts.flatMap((attempt) => attempt.diagnosis?.evidence ?? []);
+  const reviewed = evidence.filter((item) => item.reviewed);
+  return { total: evidence.length, reviewed: reviewed.length, corrected: reviewed.filter((item) => item.originalStatus && item.originalStatus !== item.status).length };
+}
 export function applyEvidence(previous = {}, evidence, at = Date.now()) {
   const next = { ...previous };
   for (const item of evidence) {

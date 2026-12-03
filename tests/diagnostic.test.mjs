@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { applyEvidence, nextTarget, targetState } from '../diagnostic-state.js';
+import { applyEvidence, nextTarget, targetState, reviewStats } from '../diagnostic-state.js';
 import { handleDiagnostic } from '../scripts/serve.mjs';
 const data = JSON.parse(readFileSync(new URL('../data/diagnostic.json', import.meta.url)));
 test('diagnostic prompts and probes map to real grammar lessons', () => {
@@ -20,6 +20,14 @@ test('unobserved is not marked weak; two distinct successful contexts can clear 
   state = applyEvidence(state, [{ id: 'g052', status: 'correct', quote: 'have learned', note: '適切' }], 40);
   assert.equal(targetState(state.g052), 'いったん習得');
   assert.equal(nextTarget(['g052'], state), null);
+});
+test('review counts include verified judgments and retain original AI labels', () => {
+  const attempts = [{ diagnosis: { evidence: [
+    { id: 'g047', status: 'issue', reviewed: true },
+    { id: 'g048', status: 'correct', originalStatus: 'issue', reviewed: true },
+    { id: 'g052', status: 'unobserved' },
+  ] } }];
+  assert.deepEqual(reviewStats(attempts), { total: 3, reviewed: 2, corrected: 1 });
 });
 test('diagnosis rejects unsupported quotations and accepts actual evidence', async () => {
   const body = { prompt: '英語で経験を書く', english: 'I have studied English since last year, and I enjoy it.', targets: ['g052'] };
