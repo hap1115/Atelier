@@ -25,8 +25,8 @@ test('diagnosis rejects unsupported quotations and accepts actual evidence', asy
   const body = { prompt: '英語で経験を書く', english: 'I have studied English since last year, and I enjoy it.', targets: ['g052'] };
   const feedback = { overview: '継続を表現できています。', evidence: [{ id: 'g052', status: 'correct', quote: 'have studied English since last year', note: '継続が適切です。' }], grammarUpgrade: '理由を追加する', vocabularyUpgrade: 'enjoyの言い換え', upgradedExample: 'I have been studying English consistently since last year.', nextStep: '別の文で試す' };
   let sent;
-  const fetcher = async (_url, options) => { sent = JSON.parse(options.body); return { ok: true, json: async () => ({ output: [{ content: [{ type: 'output_text', text: JSON.stringify(feedback) }] }] }) }; };
-  assert.deepEqual(await handleDiagnostic(body, 'sk-test123456789', fetcher), feedback);
+  const fetcher = async (_url, options) => { sent = JSON.parse(options.body); return { ok: true, json: async () => ({ usage: { input_tokens: 410, output_tokens: 135, total_tokens: 545 }, output: [{ content: [{ type: 'output_text', text: JSON.stringify(feedback) }] }] }) }; };
+  assert.deepEqual(await handleDiagnostic(body, 'sk-test123456789', fetcher), { diagnosis: feedback, usage: { inputTokens: 410, outputTokens: 135, totalTokens: 545 } });
   assert.equal(sent.store, false);
   assert.match(sent.input, /判定上の注意/);
   assert.match(sent.input, /現在進行形/);
@@ -37,8 +37,22 @@ test('present progressive is not a failed attempt at present perfect continuity'
   const body = { prompt: '昔と今の学び方を説明してください。', english: 'I used to study with books. However, now I am using an app to study English.', targets: ['g052'] };
   const feedback = { overview: '学習方法が変わりました。', evidence: [{ id: 'g052', status: 'issue', quote: 'I am using an app', note: '現在完了ではありません。' }], grammarUpgrade: '現在完了進行形', vocabularyUpgrade: '語彙', upgradedExample: 'I am now using an app.', nextStep: '続ける' };
   const result = await handleDiagnostic(body, 'sk-test123456789', async () => ({ ok: true, json: async () => ({ output: [{ content: [{ type: 'output_text', text: JSON.stringify(feedback) }] }] }) }));
-  assert.equal(result.evidence[0].status, 'unobserved');
-  assert.equal(result.evidence[0].quote, '');
+  assert.equal(result.diagnosis.evidence[0].status, 'unobserved');
+  assert.equal(result.diagnosis.evidence[0].quote, '');
+});
+test('an explicit past error and subject-verb error can be reported outside selected targets', async () => {
+  const body = { prompt: '以前と今の学び方', english: 'When I was in school, I use a notebook. Now my teacher make quizzes for me.', targets: ['g052'] };
+  const feedback = { overview: '時制と一致を確認します。', evidence: [
+    { id: 'g052', status: 'unobserved', quote: '', note: '未使用' },
+    { id: 'g048', status: 'issue', quote: 'When I was in school, I use a notebook', note: '過去の出来事なので used。' },
+    { id: 'g047', status: 'issue', quote: 'my teacher make quizzes', note: '三単現の makes。' },
+  ], grammarUpgrade: 'I used a notebook.', vocabularyUpgrade: '教材', upgradedExample: 'When I was in school, I used a notebook.', nextStep: '過去形を使って書き直す。' };
+  const fetcher = async () => ({ ok: true, json: async () => ({ output: [{ content: [{ type: 'output_text', text: JSON.stringify(feedback) }] }] }) });
+  assert.deepEqual((await handleDiagnostic(body, 'sk-test123456789', fetcher)).diagnosis, feedback);
+  feedback.evidence[2].quote = 'a phrase absent from the writing';
+  await assert.rejects(handleDiagnostic(body, 'sk-test123456789', fetcher), /invalid_output/);
+  feedback.evidence[2].quote = 'my teacher make quizzes'; feedback.evidence[2].status = 'unobserved';
+  await assert.rejects(handleDiagnostic(body, 'sk-test123456789', fetcher), /invalid_output/);
 });
 test('independent grammar guidance covers registered lessons and avoids absolute tense assumptions', () => {
   const guide = JSON.parse(readFileSync(new URL('../data/diagnostic-guidance.json', import.meta.url)));

@@ -1,6 +1,6 @@
 {
   "name": "english-grammar-phase1",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,5 +8,7 @@
     "check": "node scripts/build-data.mjs && node --test tests/*.test.mjs",
     "start": "node scripts/serve.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

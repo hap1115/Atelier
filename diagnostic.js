@@ -17,6 +17,13 @@ function renderMap() {
     line.append(link); map.append(line);
   }
 }
+function renderUsage() {
+  const totals = state.attempts.reduce((sum, attempt) => {
+    if (attempt.usage) { sum.calls++; sum.input += attempt.usage.inputTokens; sum.output += attempt.usage.outputTokens; }
+    return sum;
+  }, { calls: 0, input: 0, output: 0 });
+  $('diagnostic-usage').textContent = totals.calls ? `記録済みの診断 ${totals.calls} 回：入力 ${totals.input.toLocaleString()} / 出力 ${totals.output.toLocaleString()} トークン。料金はご自身のAPI利用明細で確認してください。` : '診断後にAPI使用量を表示します。';
+}
 function renderResult(diagnosis) {
   const result = $('diagnostic-result'); result.replaceChildren();
   const add = (text) => { const p = document.createElement('p'); p.textContent = text; result.append(p); };
@@ -39,12 +46,15 @@ function renderResult(diagnosis) {
     });
     label.append(select); p.append(label); result.append(p);
   }
-  add(`次に伸ばす文法：${diagnosis.grammarUpgrade}`);
+  const priority = diagnosis.evidence.find((item) => item.status === 'issue');
+  if (priority) add(`優先する練習：${names[priority.id]}（実際の英文から確認された項目）`);
+  if (diagnosis.evidence.some((item) => item.reviewed)) add('判定を修正したため、以下のAI提案には修正前の内容が残る場合があります。');
+  add(`AIの文法改善案：${diagnosis.grammarUpgrade}`);
   add(`語彙・表現：${diagnosis.vocabularyUpgrade}`);
   add(`一段上げた表現例：${diagnosis.upgradedExample}`);
   add(`次の一歩：${diagnosis.nextStep}`);
   $('diagnostic-next').hidden = !nextTarget(data.probes.map((x) => x.target), state.records);
-  renderMap();
+  renderMap(); renderUsage();
 }
 function rebuildRecords(attempts) {
   let records = {};
@@ -66,7 +76,7 @@ try {
   data = await a.json(); const catalog = await b.json();
   names = Object.fromEntries(catalog.lessons.map((x) => [x.id, x.title]));
   for (const p of allPrompts()) { const option = document.createElement('option'); option.value = p.key; option.textContent = p.title; $('diagnostic-prompt').append(option); }
-  renderPrompt(); renderMap();
+  renderPrompt(); renderMap(); renderUsage();
   $('diagnostic-next').hidden = !nextTarget(data.probes.map((x) => x.target), state.records);
   if (state.attempts.length) renderResult(state.attempts[0].diagnosis);
 } catch { $('diagnostic-result').textContent = '診断教材を読み込めませんでした。'; }
@@ -88,7 +98,7 @@ $('diagnostic-form').addEventListener('submit', async (event) => {
     const response = await fetch('/api/diagnose', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: p.prompt, english, targets: p.targets }) });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error === 'key_not_configured' ? '設定画面でAPIキーを登録してください。' : result.error === 'invalid_key' ? 'APIキーの認証に失敗しました。' : '診断に失敗しました。接続やAPIの利用状況を確認してください。');
-    state.attempts = [{ date: new Date().toISOString(), promptId: p.key, prompt: p.prompt, english, diagnosis: result.diagnosis }, ...state.attempts].slice(0, 100);
+    state.attempts = [{ date: new Date().toISOString(), promptId: p.key, prompt: p.prompt, english, diagnosis: result.diagnosis, usage: result.usage }, ...state.attempts].slice(0, 100);
     state.records = rebuildRecords(state.attempts);
     try { localStorage.setItem(diagnosticKey, JSON.stringify(state)); } catch { $('diagnostic-result').textContent = '記録を保存できませんでした。'; }
     renderResult(result.diagnosis);
