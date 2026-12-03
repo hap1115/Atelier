@@ -1,4 +1,7 @@
 export const diagnosticKey = 'grammar-atelier-diagnostic-v1';
+export function validManualEvidence(english, status, quote) {
+  return status === 'unobserved' || typeof quote === 'string' && quote.length > 0 && typeof english === 'string' && english.includes(quote);
+}
 export function reviewStats(attempts) {
   const evidence = attempts.flatMap((attempt) => attempt.diagnosis?.evidence ?? []);
   const reviewed = evidence.filter((item) => item.reviewed);

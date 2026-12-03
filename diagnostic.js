@@ -1,4 +1,4 @@
-import { diagnosticKey, applyEvidence, nextTarget, targetState, reviewStats } from './diagnostic-state.js';
+import { diagnosticKey, applyEvidence, nextTarget, targetState, reviewStats, validManualEvidence } from './diagnostic-state.js';
 const $ = (id) => document.getElementById(id);
 const labels = { correct: '正しく使えた', issue: '使い方を確認', unobserved: '今回は未確認' };
 let data;
@@ -34,15 +34,21 @@ function renderResult(diagnosis) {
     const p = document.createElement('p'); p.textContent = `${names[item.id]}：${labels[item.status]}${item.quote ? `「${item.quote}」` : ''}。${item.note} `;
     const label = document.createElement('label'); label.textContent = '判定を修正 '; label.className = 'diagnostic-override';
     const select = document.createElement('select'); select.setAttribute('aria-label', `${names[item.id]}の判定を修正`);
+    const quoteInput = document.createElement('input'); quoteInput.type = 'text'; quoteInput.placeholder = '原文から該当箇所を入力'; quoteInput.setAttribute('aria-label', `${names[item.id]}の原文の該当箇所`);
+    if (!item.quote) { label.append(quoteInput); }
     for (const [value, caption] of Object.entries(labels)) {
-      if (!item.quote && value !== 'unobserved') continue;
       const option = document.createElement('option'); option.value = value; option.textContent = caption; option.selected = value === item.status; select.append(option);
     }
     select.addEventListener('change', () => {
+      const quote = item.quote || quoteInput.value.trim();
+      if (!validManualEvidence(state.attempts[0]?.english, select.value, quote)) {
+        $('diagnostic-review').textContent = '判定を変更するには、原文から該当箇所を正確に入力してください。';
+        select.value = item.status; return;
+      }
       if (!item.originalStatus) item.originalStatus = item.status;
       item.status = select.value; item.reviewed = true;
       item.note = '学習者が判定を修正しました。';
-      if (item.status === 'unobserved') item.quote = '';
+      item.quote = item.status === 'unobserved' ? '' : quote;
       state.records = rebuildRecords(state.attempts);
       try { localStorage.setItem(diagnosticKey, JSON.stringify(state)); } catch { /* 表示は継続 */ }
       renderResult(diagnosis);

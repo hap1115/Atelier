@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { applyEvidence, nextTarget, targetState, reviewStats } from '../diagnostic-state.js';
+import { applyEvidence, nextTarget, targetState, reviewStats, validManualEvidence } from '../diagnostic-state.js';
 import { handleDiagnostic } from '../scripts/serve.mjs';
 const data = JSON.parse(readFileSync(new URL('../data/diagnostic.json', import.meta.url)));
 test('diagnostic prompts and probes map to real grammar lessons', () => {
@@ -28,6 +28,13 @@ test('review counts include verified judgments and retain original AI labels', (
     { id: 'g052', status: 'unobserved' },
   ] } }];
   assert.deepEqual(reviewStats(attempts), { total: 3, reviewed: 2, corrected: 1 });
+});
+test('manual correction from unobserved requires an exact quote for positive judgments', () => {
+  const english = 'When I was young, I use a notebook.';
+  assert.equal(validManualEvidence(english, 'issue', 'I use a notebook'), true);
+  assert.equal(validManualEvidence(english, 'correct', 'I used a notebook'), false);
+  assert.equal(validManualEvidence(english, 'issue', ''), false);
+  assert.equal(validManualEvidence(english, 'unobserved', ''), true);
 });
 test('diagnosis rejects unsupported quotations and accepts actual evidence', async () => {
   const body = { prompt: '英語で経験を書く', english: 'I have studied English since last year, and I enjoy it.', targets: ['g052'] };
